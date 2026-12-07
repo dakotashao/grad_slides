@@ -47,8 +47,8 @@ function inject(f,css,js){f.addEventListener('load',()=>{try{const d=f.contentDo
 
 /* an original week 11 card, whole and untouched, filling its tile (cover): its own scene, title and demo */
 const G11='../parts/g11/index.html';
-function card(t,sel,fit,ax=.5){const W=parseFloat(t.style.width),H=parseFloat(t.style.height),c=document.createElement('div');c.className='clip';Object.assign(c.style,{left:0,top:0,width:W+'px',height:H+'px'});
-  const f=document.createElement('iframe');f.src=G11;f.setAttribute('scrolling','no');f.style.width='1280px';f.style.height='1100px';
+function card(t,sel,fit,ax=.5,src=G11){const W=parseFloat(t.style.width),H=parseFloat(t.style.height),c=document.createElement('div');c.className='clip';Object.assign(c.style,{left:0,top:0,width:W+'px',height:H+'px'});
+  const f=document.createElement('iframe');f.src=src;f.setAttribute('scrolling','no');f.style.width='1280px';f.style.height='1100px';
   const place=()=>{try{const w=f.contentWindow,e=w.document.querySelector(sel);if(!e)return;const o=e.closest('section');const q=o.getBoundingClientRect(),ox=q.left+w.scrollX,oy=q.top+w.scrollY,cw=q.width,ch=q.height;if(!cw||!ch)return;
     w.scrollTo(0,oy-60);const sy=w.scrollY,s=(fit?Math.min:Math.max)(W/cw,H/ch),L=Math.max(0,(W-cw*s)/2),T=Math.max(0,(H-ch*s)/2);Object.assign(c.style,{left:L+'px',top:T+'px',width:(W-2*L)+'px',height:(H-2*T)+'px'});f.style.transform=`translate(${(W-cw*s)*ax-L}px,${(H-ch*s)/2-T}px) scale(${s}) translate(${-ox}px,${-(oy-sy)}px)`}catch(e){}};
   inject(f,'html,body{background:transparent!important}.sc .o{border-radius:0!important}.sc .lab{display:none!important}');f.addEventListener('load',()=>{place();setTimeout(place,400);setTimeout(place,1500)});setInterval(place,1200);c.appendChild(f);t.insertBefore(c,t.querySelector('.lab'))}
@@ -71,20 +71,28 @@ function piece(t,src,sel,r,b,css='',js){const [rx,ry,rw,rh]=r,[bx,by,bw,bh]=b,s=
 const G=16,X0=32,Y0=100,H=948,W1=640,W2=440,W3=1856-W1-W2-2*G,x1=X0,x2=X0+W1+G,x3=x2+W2+G,HT=496,HB=H-HT-G,w1=(W1-G)/2,w3=(W3-G)/2,HU=470,HL=H-HU-G,hs=(HL-G)/2;
 
 /* 1 · the search card, and the two menu cards under it, as they are in week 11 */
-{const t=tile(x1,Y0,W1,HT,'Search');t.style.background='radial-gradient(120% 90% at 25% 0%,#22211e 0%,#171615 55%,#131312 100%)';card(t,'.st[data-solo=field]',true)}
-card(tile(x1,Y0+HT+G,w1,HB,'Menu · Skin'),'.st[data-solo=skin][data-sk="1"]',false,.14);
-card(tile(x1+w1+G,Y0+HT+G,w1,HB,'Menu · Add'),'.st[data-solo=plus][data-sk="3"]');
+{const t=tile(x1,Y0,W1,HT,'Search');t.style.background='radial-gradient(120% 90% at 25% 0%,#22211e 0%,#171615 55%,#131312 100%)';card(t,'.st[data-solo=field]',true,.5,'../parts/g11/c-field.html')}
+card(tile(x1,Y0+HT+G,w1,HB,'Menu · Skin'),'.st[data-solo=skin][data-sk="1"]',false,.14,'../parts/g11/c-skin1.html');
+card(tile(x1+w1+G,Y0+HT+G,w1,HB,'Menu · Add'),'.st[data-solo=plus][data-sk="3"]',false,.5,'../parts/g11/c-plus3.html');
 
-/* 2 · sign in: the phone as drawn in week 11 (no device frame), playing the number → code → in flow */
-{const t=tile(x2,Y0,W2,H,'Sign in','foam');const c=piece(t,'../parts/oth/code.html',null,[112,27,276,546],[28,40,W2-56,H-110],
-  'html,body{background:transparent!important;overflow:hidden!important}.top,header.hd{display:none!important}body::after{display:none!important}.tile[data-c^=Flow]{position:fixed!important;left:0!important;top:0!important;width:500px!important;height:600px!important;aspect-ratio:auto!important;z-index:99999!important;border-radius:0!important;background:transparent!important;margin:0!important}',
-  [new URL('../parts/oth/auto.js',location.href).href]);c.style.borderRadius=38*parseFloat(c.style.width)/276+'px';c.style.boxShadow='0 30px 60px rgba(0,0,0,.35)'}
+/* 2 · sign in: the number → code → in flow, playing itself. ?ph= picks how the phone is shown:
+   a · the screen as drawn, on the foam photo   b · a real phone, no tile   c · a glass screen that melts into the photo */
+const PH=new URLSearchParams(location.search).get('ph')||'a',CODE_URL='../parts/oth/code_n.html',AUTO=[new URL('../parts/oth/auto.js',location.href).href];
+const FLOWCSS=bg=>`html,html body{background:transparent!important;overflow:hidden!important}.top,header.hd{display:none!important}body::after{display:none!important}.tile[data-c^=Flow]{position:fixed!important;left:0!important;top:0!important;width:500px!important;height:600px!important;aspect-ratio:auto!important;z-index:99999!important;border-radius:0!important;background:${bg}!important;margin:0!important}`;
+if(PH==='b'){const t=tile(x2,Y0,W2,H,'Sign in'),P=800,PHH=P*1359/1200,sw=.4592*P;
+  phone(t,P,(W2-sw)/2-.2704*P,(H-PHH)/2+10,(scr,sw,sh)=>{scr.style.background='#1a1918';const k=sw/276,f=document.createElement('iframe');f.src=CODE_URL;f.setAttribute('scrolling','no');
+   Object.assign(f.style,{width:'500px',height:'600px',transform:`scale(${k}) translate(-112px,-27px)`});inject(f,FLOWCSS('#1a1918'),AUTO);scr.appendChild(f)})}
+else{const t=tile(x2,Y0,W2,H,'Sign in','foam'),glass=PH==='c';
+  const c=piece(t,CODE_URL,null,[112,27,276,546],[28,40,W2-56,H-110],FLOWCSS('transparent')+(glass?'svg.cv path[fill="#191817"],svg.cv path[fill="#1a1918"],svg.cv rect[fill="#1a1918"]{fill-opacity:.3}svg.cv>path[fill="#0b0a09"]:first-child{fill-opacity:0}':''),AUTO);
+  c.style.borderRadius=38*parseFloat(c.style.width)/276+'px';
+  if(glass){c.style.backdropFilter=c.style.webkitBackdropFilter='blur(26px) saturate(1.1)';c.style.background='rgba(30,28,26,.18)';c.style.boxShadow='inset 0 0 0 1px rgba(255,255,255,.06)'}
+  else c.style.boxShadow='0 30px 60px rgba(0,0,0,.35)'}
 
 /* 3 · upload card; the list seen close on a phone; the slider and the bottle */
-{const t=tile(x3,Y0,W3,HU,'Upload');t.style.background='radial-gradient(120% 90% at 25% 0%,#22211e 0%,#171615 55%,#131312 100%)';card(t,'.st[data-solo=upload]',true)}
-{const t=tile(x3,Y0+HU+G,w3,HL,'List','dark'),f=document.createElement('iframe');f.className='solo';f.src='../parts/foam/index.html?solo=x1';Object.assign(f.style,{left:'-50px',top:'10px',width:w3+100+'px',height:HL-60+'px'});inject(f,'');t.insertBefore(f,t.querySelector('.lab'))}
-{const t=tile(x3+w3+G,Y0+HU+G,w3,hs,'Slider','aura');piece(t,SW+'pour.html',null,[40,320,360,280],[20,14,w3-40,hs-60])}
-{const t=tile(x3+w3+G,Y0+HU+G+hs+G,w3,hs,'Progress','dark');piece(t,SW+'proposal/index.html','.ct',[14,53,348,230],[20,14,w3-40,hs-72])}
+{const t=tile(x3,Y0,W3,HU,'Upload');t.style.background='radial-gradient(120% 90% at 25% 0%,#22211e 0%,#171615 55%,#131312 100%)';card(t,'.st[data-solo=upload]',true,.5,'../parts/g11/c-upload.html')}
+{const t=tile(x3,Y0+HU+G,w3,HL,'List','dark'),f=document.createElement('iframe');f.className='solo';f.src='../parts/foam/list.html';Object.assign(f.style,{left:'-50px',top:'10px',width:w3+100+'px',height:HL-60+'px'});inject(f,'',[new URL('../parts/foam/listauto.js',location.href).href]);t.insertBefore(f,t.querySelector('.lab'))}
+{const HS=170,t=tile(x3+w3+G,Y0+HU+G,w3,HS,'Slider','aura');piece(t,SW+'pour.html',null,[40,352,360,104],[24,10,w3-48,HS-66],'',[new URL('../parts/sw/pourauto.js',location.href).href]);
+ const HP=HL-HS-G,t2=tile(x3+w3+G,Y0+HU+G+HS+G,w3,HP,'Progress','dark');piece(t2,SW+'proposal/index.html','.ct',[110,62,156,224],[20,36,w3-40,HP-104])}
 </script>
 <script src="../bridge.js"></script>
 </body></html>

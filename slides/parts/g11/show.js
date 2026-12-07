@@ -35,7 +35,12 @@ function addPhotos(s){[['marigold','img/sw3_calendula.jpg'],['aloe gel','img/sw3
 const DEMO={
  field:async a=>{const s=a.s;await a.w(700);await a.click(600,136);await a.w(500);
   /* letters first: what starts with them floats up while you type */
-  await a.type('r',0);await a.w(1300);await a.type('o',0);await a.w(2200);await a.type('se',140);await a.w(1200);a.key('Enter');await a.w(4800);
+  await a.type('r',0);await a.w(1300);await a.type('o',0);await a.w(1800);await a.type('se',140);await a.w(1000);a.key('Enter');await a.w(3600);
+  /* slides: clear it and ask another — the small bubbles change with the question */
+  for(let i=0;i<8;i++){a.key('Backspace');s.ta.value=s.ta.value.slice(0,-1);s.ta.dispatchEvent(new Event('input'));await a.w(60)}await a.w(700);
+  await a.type('what is ',70);await a.w(400);await a.type('calendula',90);await a.w(900);await a.type('?',0);await a.w(500);a.key('Enter');await a.w(4200);
+  for(let i=0;i<20;i++){a.key('Backspace');s.ta.value=s.ta.value.slice(0,-1);s.ta.dispatchEvent(new Event('input'));await a.w(40)}await a.w(700);
+  await a.type('oat',120);await a.w(900);a.key('Enter');await a.w(3800);
   await a.away();await a.w(400)},
  filter:async a=>{const s=a.s;await a.w(1000);let p=cen(s.skinR);await a.move(...p);await a.w(400);await a.click(...p);await a.w(1700);
   {const r=cen(s.skinOpts[1]);if(r){await a.move(...r,420);await a.w(3600)}}

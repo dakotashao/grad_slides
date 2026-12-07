@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>List · delete</title>
+<style>@font-face{font-family:IT;font-weight:400;src:url(fonts/inter-tight-latin-400-normal.woff2)}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}svg{position:fixed;inset:0;width:100vw;height:100vh;cursor:pointer;font-family:IT,Helvetica,Arial,sans-serif}</style></head><body>
+<!-- only the list from the foam site (row 05 · 1 · delete), on its own -->
+<svg id="x1" viewBox="0 0 400 340"></svg>
+<script>
+{const INK='#ece4d8',CELL='rgba(255,244,230,.16)',HOV='rgba(255,244,230,.32)',BAG='rgba(255,244,230,.07)',ACC='#dce48c',ACCI='#1d1912';
+const L=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ez=t=>1-Math.pow(1-cl(t,0,1),3);
+const cap=(x,y,w,h)=>{const r=Math.min(w,h)/2;return `M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`};
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||14}" font-weight="${o.w||400}" fill="${o.c||INK}" fill-opacity="${o.op??1}" text-anchor="${o.a||'start'}">${t}</text>`;
+const sp=(o,k,t,K=.1,D=.6)=>{o[k+'v']=((o[k+'v']||0)+(t-o[k])*K)*D;o[k]+=o[k+'v']};
+function M(id,o){const sv=document.getElementById(id);if(!sv)return;const vb=sv.viewBox.baseVal,st={mx:-1,my:-1};const pt=e=>{const r=sv.getBoundingClientRect();return [(e.clientX-r.left)*vb.width/r.width,(e.clientY-r.top)*vb.height/r.height]};
+ sv.addEventListener('pointermove',e=>{[st.mx,st.my]=pt(e)});sv.addEventListener('pointerleave',()=>{st.mx=st.my=-1});sv.addEventListener('pointerdown',e=>{[st.mx,st.my]=pt(e);o.down&&o.down(st)});
+ if(o.key){sv.tabIndex=0;sv.addEventListener('pointerenter',()=>sv.focus({preventScroll:true}));sv.addEventListener('keydown',e=>o.key(e))}
+ let last=performance.now();(function fr(now){const dt=Math.min(.05,(now-last)/1000);last=now;o.step&&o.step(dt,st);sv.innerHTML=o.draw(st);sv.style.cursor=o.cur?o.cur(st):'';requestAnimationFrame(fr)})(last)}
+const pa=P=>P.length<3?"":"M"+P.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L")+"Z";const drops=(D,x,y,r)=>{for(let k=0;k<7;k++){const a=k/7*6.28;D.push({x:x+Math.cos(a)*r*.8,y:y+Math.sin(a)*r*.8,vx:Math.cos(a)*90,vy:Math.sin(a)*90,t:0})}};
+const drawDrops=D=>D.map(d=>`<circle cx="${d.x}" cy="${d.y}" r="2" fill="${INK}" fill-opacity="${.7*(1-d.t/.3)}"/>`).join('');
+
+/* 1 · delete: the row pops in 120 ms, the rows below slide up, the membrane follows last */
+{const ALL=['Calendula','Aloe','Jojoba','Squalane','Green clay'];let R=ALL.slice(0,4).map(n=>({n,y:0,p:0,s:1}));const W=240,H=44,G=6,X=80;let bagH=0,D=[],bagS=1,bagPopped=false;
+ const lay=()=>{let y=0;R.forEach(r=>{r.ty=y;if(!r.p)y+=H+G});return y-G};
+ M('x1',{down(st){const top=170-bagH/2;R.forEach(r=>{const cy=top+r.y+H/2,cx=X+W-H/2;if(!r.p&&Math.hypot(st.mx-cx,st.my-cy)<16){r.p=.001;drops(D,cx,cy,14)}});
+   const live=R.filter(r=>!r.p);if(live.length<5&&Math.hypot(st.mx-200,st.my-(170+bagH/2+34))<20){const n=ALL.find(a=>!live.some(r=>r.n===a));if(n)R.push({n,y:lay()+H+G,p:0,s:0})}},
+  step(dt){R.forEach(r=>{if(r.p)r.p+=dt;r.s=r.p?Math.max(0,1-r.p/.12):Math.min(1,r.s+dt/.15)});R=R.filter(r=>!(r.p&&r.p>.12));const h=Math.max(0,lay());R.forEach(r=>{if(r.ty!=null)r.y+=(r.ty-r.y)*.28});bagH+=(h-bagH)*.1;const live=R.filter(r=>!r.p).length;
+   /* the last one gone: the empty membrane pops too */
+   if(!live&&!R.length&&!bagPopped&&bagH<40){bagPopped=true;drops(D,X+W/2,170,30)}if(live&&bagPopped)bagPopped=false;bagS=bagPopped?Math.max(0,bagS-dt/.12):Math.min(1,bagS+dt/.15);D.forEach(d=>{d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt});D=D.filter(d=>d.t<.3)},
+  draw(st){const top=170-bagH/2;let o=`<path d="${cap(X-8,top-8,W+16,bagH+16)}" fill="${BAG}"/>`.replace(/A(\d+(\.\d+)?) /g,(m,r)=>'A'+Math.min(+r,30)+' ');
+   o=bagS>.01?`<g transform="translate(${X+W/2} 170) scale(${bagS}) translate(${-(X+W/2)} -170)"><rect x="${X-8}" y="${top-8}" width="${W+16}" height="${Math.max(0,bagH+16)}" rx="${Math.min(30,(bagH+16)/2)}" fill="${BAG}"/></g>`:'';
+   R.forEach(r=>{const cy=top+r.y+H/2,s=r.s;if(s<=.01)return;o+=`<g transform="translate(${X+W/2} ${cy}) scale(${s}) translate(${-(X+W/2)} ${-cy})"><path d="${cap(X,cy-H/2,W,H)}" fill="${CELL}"/>${T(X+20,cy+5,r.n)}<circle cx="${X+W-H/2}" cy="${cy}" r="13" fill="${Math.hypot(st.mx-(X+W-H/2),st.my-cy)<16?HOV:'rgba(255,255,255,.08)'}"/>${T(X+W-H/2,cy+5,'×',{a:'middle',fs:15})}</g>`});
+   const live=R.filter(r=>!r.p).length;if(live<5)o+=`<circle cx="200" cy="${170+bagH/2+34}" r="17" fill="${CELL}"/>${T(200,170+bagH/2+40,'+',{a:'middle',fs:18})}`;
+   return o+drawDrops(D)},cur:st=>'pointer'});}
+
+}
+</script></body></html>
