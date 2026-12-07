@@ -49,9 +49,9 @@ function inject(f,css,js){f.addEventListener('load',()=>{try{const d=f.contentDo
 const G11='../parts/g11/index.html';
 function card(t,sel,fit){const W=parseFloat(t.style.width),H=parseFloat(t.style.height),c=document.createElement('div');c.className='clip';Object.assign(c.style,{left:0,top:0,width:W+'px',height:H+'px'});
   const f=document.createElement('iframe');f.src=G11;f.setAttribute('scrolling','no');f.style.width='1280px';f.style.height='1100px';
-  const place=()=>{try{const w=f.contentWindow,e=w.document.querySelector(sel);if(!e)return;const o=e.closest('section');const q=o.getBoundingClientRect(),ox=q.left+w.scrollX,oy=q.top+w.scrollY,cw=q.width,ch=q.height;
+  const place=()=>{try{const w=f.contentWindow,e=w.document.querySelector(sel);if(!e)return;const o=e.closest('section');const q=o.getBoundingClientRect(),ox=q.left+w.scrollX,oy=q.top+w.scrollY,cw=q.width,ch=q.height;if(!cw||!ch)return;
     w.scrollTo(0,oy-60);const sy=w.scrollY,s=(fit?Math.min:Math.max)(W/cw,H/ch),L=Math.max(0,(W-cw*s)/2),T=Math.max(0,(H-ch*s)/2);Object.assign(c.style,{left:L+'px',top:T+'px',width:(W-2*L)+'px',height:(H-2*T)+'px'});f.style.transform=`translate(${(W-cw*s)/2-L}px,${(H-ch*s)/2-T}px) scale(${s}) translate(${-ox}px,${-(oy-sy)}px)`}catch(e){}};
-  inject(f,'html,body{background:transparent!important}.sc .o{border-radius:0!important}.sc .lab{display:none!important}');f.addEventListener('load',()=>{place();setTimeout(place,400);setTimeout(place,1500)});c.appendChild(f);t.insertBefore(c,t.querySelector('.lab'))}
+  inject(f,'html,body{background:transparent!important}.sc .o{border-radius:0!important}.sc .lab{display:none!important}');f.addEventListener('load',()=>{place();setTimeout(place,400);setTimeout(place,1500)});setInterval(place,1200);c.appendChild(f);t.insertBefore(c,t.querySelector('.lab'))}
 
 /* a real phone: frame P wide at (left,top) of the tile; fill(scr,sw,sh) puts the screen's content in */
 function phone(t,P,left,top,fill){const PH=P*1359/1200,ph=document.createElement('div');ph.className='phone';Object.assign(ph.style,{width:P+'px',height:PH+'px',left:left+'px',top:top+'px'});
