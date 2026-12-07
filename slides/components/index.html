@@ -33,31 +33,39 @@ const SW='../parts/sw/',G=16,X0=32,Y0=100,H=948,WA=620,WB=560,WC=1856-WA-WB-2*G;
 const xA=X0,xB=X0+WA+G,xC=xB+WB+G;
 function tile(x,y,w,h,label,cls=''){const t=document.createElement('div');t.className='tile '+cls;Object.assign(t.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});if(label)t.innerHTML=`<div class="lab">${label}</div>`;F.appendChild(t);return t}
 /* show region r=[x,y,w,h] of a page (laid out at 1280 wide) inside box b=[x,y,w,h] of a tile, scaled to fit */
-function clip(t,src,r,b,round=true){const [rx,ry,rw,rh]=r,[bx,by,bw,bh]=b,s=Math.min(bw/rw,bh/rh),c=document.createElement('div');c.className='clip';
+const BARE='html,body{background:transparent!important}.o,.sc .o,section,.st{background:transparent!important;box-shadow:none!important;border:0!important}.pbg,.pshade,.sc .lab,.bgp,.sb{display:none!important}body::after{display:none!important}.phone{background:transparent!important;box-shadow:none!important}';
+function clip(t,src,r,b,round=true,bare=false){const [rx,ry,rw,rh]=r,[bx,by,bw,bh]=b,s=Math.min(bw/rw,bh/rh),c=document.createElement('div');c.className='clip';
   Object.assign(c.style,{left:bx+(bw-rw*s)/2+'px',top:by+(bh-rh*s)/2+'px',width:rw*s+'px',height:rh*s+'px',borderRadius:round?'26px':'0'});
   /* like the course index: a 1280 × 900 window scrolled to the region, so pages that size to the viewport lay out as they do in a browser */
   const f=document.createElement('iframe');f.src=src;f.setAttribute('scrolling','no');f.style.width='1280px';f.style.height=Math.max(rh+60,900)+'px';
-  const place=()=>{let sy=0;try{f.contentWindow.scrollTo(0,ry);sy=f.contentWindow.scrollY}catch(e){}f.style.transform=`scale(${s}) translate(${-rx}px,${-(ry-sy)}px)`};place();
-  f.addEventListener('load',()=>{place();setTimeout(place,400);setTimeout(place,1500);try{const d=f.contentDocument;
+  let ox=0,oy=0;
+  const place=()=>{let sy=0;try{const w=f.contentWindow;if(f.dataset.sel){const e=w.document.querySelector(f.dataset.sel);if(e){const q=e.getBoundingClientRect();ox=q.left+w.scrollX;oy=q.top+w.scrollY}}w.scrollTo(0,oy+ry-40);sy=w.scrollY}catch(e){}f.style.transform=`scale(${s}) translate(${-(ox+rx)}px,${-(oy+ry-sy)}px)`};place();
+  const tap=()=>{if(!f.dataset.tap)return;try{const w=f.contentWindow,[tx,ty]=f.dataset.tap.split(',').map(Number),x=ox+rx+tx-w.scrollX,y=oy+ry+ty-w.scrollY,el=w.document.elementFromPoint(x,y);if(!el)return;
+    const o={clientX:x,clientY:y,bubbles:true,cancelable:true,pointerId:1,isPrimary:true,pointerType:'mouse',view:w};
+    for(const [T,C] of [['pointermove',w.PointerEvent],['mousemove',w.MouseEvent],['pointerdown',w.PointerEvent],['mousedown',w.MouseEvent],['pointerup',w.PointerEvent],['mouseup',w.MouseEvent],['click',w.MouseEvent]])el.dispatchEvent(new C(T,o))}catch(e){}};
+  f.addEventListener('load',()=>{place();setTimeout(place,400);setTimeout(place,1500);try{const d=f.contentDocument;if(bare){const st=d.createElement('style');st.textContent=BARE;d.head.appendChild(st)}
     const sb=d.createElement('script');sb.src=location.href.replace(/components\/.*$/,'bridge.js');d.body.appendChild(sb)}catch(e){}});
   c.appendChild(f);t.appendChild(c);return c}
-/* A · search, then the glass pieces together on one ground */
-const tA1=tile(xA,Y0,WA,420,'Search');clip(tA1,SW+'garden/index.html',[28,1191,811,578],[30,24,WA-60,340]);
-const tA2=tile(xA,Y0+420+G,WA,H-420-G,'Menu · Slider','aura');
-clip(tA2,SW+'garden/index.html',[855,1467,397,302],[26,26,300,230]);
-clip(tA2,SW+'garden/index.html',[855,2387,397,210],[340,26,254,160]);
-clip(tA2,SW+'pour.html',[40,320,360,280],[340,200,254,198]);
+/* a piece found by selector: r is relative to that element; tap = a point (relative to r) pressed once on load so menus show open */
+function piece(t,src,sel,r,b,tap){const c=clip(t,src,r,b,false,true),f=c.querySelector('iframe');f.dataset.sel=sel;if(tap)f.dataset.tap=tap.join(',');return c}
+const GD=SW+'garden/index.html';
+/* A · search, then the glass pieces together on one ground — pieces sit bare on the tile */
+const tA1=tile(xA,Y0,WA,420,'Search','aura');piece(tA1,GD,'.st[data-solo=field]',[30,16,750,540],[20,14,WA-40,350]);
+const tA2=tile(xA,Y0+420+G,WA,H-420-G,'Menu · Slider','aura');{const h=H-420-G,hh=(h-90)/2;
+ piece(tA2,GD,'.st[data-solo=skin][data-sk="1"]',[40,26,210,250],[20,20,300,h-90],[147,25]);
+ piece(tA2,GD,'.st[data-solo=plus][data-sk="1"]',[40,30,320,226],[336,20,264,hh],[35,36]);
+ clip(tA2,SW+'pour.html',[40,320,360,280],[336,20+hh+16,264,hh-16],false,true)}
 /* B · upload, and the loader that fills like foam */
-const tB1=tile(xB,Y0,WB,600,'Upload');clip(tB1,SW+'garden/index.html',[28,3031,604,486],[24,24,WB-48,500]);
+const tB1=tile(xB,Y0,WB,600,'Upload','aura');piece(tB1,GD,'.st[data-solo=upload]',[80,20,445,445],[20,20,WB-40,510]);
 const tB2=tile(xB,Y0+600+G,WB,H-600-G,'Progress');clip(tB2,SW+'proposal/index.html',[60,5489,376,240],[24,20,WB-48,260]);
 /* C · navigation on a phone, seen close; the list with room around it */
 const tC1=tile(xC,Y0,WC,560,'Navigation','aura');
-{const P=1200,ph=document.createElement('div');ph.className='phone';const PH=P*1359/1200;Object.assign(ph.style,{width:P+'px',height:PH+'px',left:(64-.2704*P)+'px',top:(54-.0601*PH)+'px'});
+{const P=1700,ph=document.createElement('div');ph.className='phone';const PH=P*1359/1200;Object.assign(ph.style,{width:P+'px',height:PH+'px',left:(70-.2704*P)+'px',top:(130-.0601*PH)+'px'});
  const sw=.4592*P,sh=.8806*PH,sc=sw/430,scr=document.createElement('div');scr.className='scr';Object.assign(scr.style,{left:.2704*P+'px',top:.0601*PH+'px',width:sw+'px',height:sh+'px',borderRadius:sw*.13+'px'});
  const f=document.createElement('iframe');f.src=SW+'soapnav/side.html';f.style.width='430px';f.style.height=sh/sc+'px';f.style.transform=`scale(${sc})`;scr.appendChild(f);
  f.addEventListener('load',()=>{try{const d=f.contentDocument,sb=d.createElement('script');sb.src=location.href.replace(/components\/.*$/,'bridge.js');d.body.appendChild(sb)}catch(e){}});
  ph.appendChild(scr);const im=document.createElement('img');im.src='img/iphone14.png';im.alt='';ph.appendChild(im);tC1.appendChild(ph);tC1.appendChild(tC1.querySelector('.lab'))}
-const tC2=tile(xC,Y0+560+G,WC,H-560-G,'List');
+const tC2=tile(xC,Y0+560+G,WC,H-560-G,'List','aura');
 {const f=document.createElement('iframe');f.className='solo';f.src='../parts/foam/index.html?solo=x1';Object.assign(f.style,{left:'40px',top:'14px',width:WC-80+'px',height:(H-560-G-28)+'px'});tC2.appendChild(f);
  f.addEventListener('load',()=>{try{const d=f.contentDocument,sb=d.createElement('script');sb.src=location.href.replace(/components\/.*$/,'bridge.js');d.body.appendChild(sb)}catch(e){}})}
 </script>
