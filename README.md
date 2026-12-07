@@ -2,7 +2,10 @@
 
 Dakota Shao · ArtCenter '26 — presentation deck, built as a web page.
 
-Open `index.html` (or the GitHub Pages link) and present:
+Live: https://dakotashao.github.io/grad_slides/
+Repo: https://github.com/dakotashao/grad_slides
+
+Open `index.html` (or the live link) and present:
 
 | | |
 |---|---|
