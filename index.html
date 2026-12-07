@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dakota Shao · ArtCenter '26</title>
+<style>
+@font-face{font-family:IT;src:url(fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:IT;src:url(fonts/inter-tight-latin-500-normal.woff2);font-weight:500}
+:root{--bg:#0d0907;--ink:#ece4d8;--dim:rgba(236,228,216,.5);--cell:rgba(255,240,225,.09);--cellh:rgba(255,240,225,.16);--accent:#dce48c;--accentInk:#1d1912}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:IT,"Inter Tight",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body.idle{cursor:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s;transform:translateX(0)}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.slide.left{transform:translateX(-60px)}.slide.right{transform:translateX(60px)}
+.slide iframe{width:1920px;height:1080px;border:0;display:block;background:var(--bg)}
+/* toolbar: one membrane, capsules inside — appears when the pointer moves, rests out of sight */
+#bar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);display:flex;align-items:center;gap:6px;padding:6px;border-radius:40px;background:rgba(28,22,18,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .35s,transform .35s;z-index:10}
+body.idle #bar,body.hidebar #bar{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+#bar button{height:40px;min-width:40px;border:0;border-radius:20px;background:var(--cell);color:var(--ink);font:500 14px IT,Helvetica,Arial;display:grid;place-items:center;cursor:pointer;padding:0 12px;transition:background .2s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+#bar button:hover{background:var(--cellh);transform:scale(1.06)}
+#bar button:active{transform:scale(.94)}
+#bar button svg{width:18px;height:18px}
+#count{min-width:64px!important;font-variant-numeric:tabular-nums;background:transparent!important}
+#bar .sep{width:1px;height:22px;background:rgba(236,228,216,.14);margin:0 4px}
+/* overview: every slide as a card, the current one ringed in the accent */
+#ov{position:fixed;inset:0;background:rgba(13,9,7,.94);z-index:20;display:none;overflow:auto;padding:72px 64px}
+#ov.on{display:block}
+#ov h2{margin:0 0 28px;font-weight:400;font-size:22px;color:var(--dim)}
+#ov .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+#ov .c{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#1c1612;cursor:pointer;outline:2px solid transparent;outline-offset:4px;transition:outline-color .2s,transform .25s}
+#ov .c:hover{transform:scale(1.02)}
+#ov .c.cur{outline-color:var(--accent)}
+#ov .c iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+#ov .c span{position:absolute;left:14px;bottom:12px;font-size:13px;padding:5px 10px;border-radius:14px;background:rgba(28,22,18,.8)}
+#hint{position:fixed;right:22px;bottom:30px;font-size:12px;color:var(--dim);z-index:10;transition:opacity .35s}
+body.idle #hint,body.hidebar #hint{opacity:0}
+@media (max-width:700px){#hint{display:none}}
+</style></head><body>
+<div id="stage"></div>
+<div id="bar" role="toolbar" aria-label="Slides">
+  <button id="prev" title="Previous (←)" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="count" title="Overview (G)" aria-label="Overview">1 / 1</button>
+  <button id="next" title="Next (→)" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="sep"></span>
+  <button id="grid" title="Overview (G)" aria-label="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
+  <button id="fs" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path id="fsp" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div id="hint">← → to move · F full screen · G overview</div>
+<div id="ov"><h2>All slides</h2><div class="g"></div></div>
+<script src="slides.js"></script>
+<script>
+(()=>{
+const S=window.SLIDES||[],N=S.length,stage=document.getElementById('stage'),els=[];
+let cur=0;
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='slide right';d.dataset.i=i;stage.appendChild(d);els.push(d)});
+const load=i=>{const d=els[i];if(!d||d.firstChild)return;const f=document.createElement('iframe');f.src=S[i].src;f.title=S[i].title||('Slide '+(i+1));f.setAttribute('allow','fullscreen');d.appendChild(f)};
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+function show(i,fromHash){i=Math.max(0,Math.min(N-1,i));const dir=i>=cur?1:-1;cur=i;
+  els.forEach((d,j)=>{d.classList.toggle('on',j===i);d.classList.toggle('left',j<i);d.classList.toggle('right',j>i)});
+  load(i);load(i+1);load(i-1);
+  document.getElementById('count').textContent=`${i+1} / ${N}`;
+  document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===N-1;
+  document.getElementById('prev').style.opacity=i===0?.35:1;document.getElementById('next').style.opacity=i===N-1?.35:1;
+  if(!fromHash)history.replaceState(null,'','#'+(i+1));
+  document.querySelectorAll('#ov .c').forEach((c,j)=>c.classList.toggle('cur',j===i))}
+const go=d=>show(cur+d);
+/* full screen */
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function toggleFs(){if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}}
+const fsIcon=()=>document.getElementById('fsp').setAttribute('d',isFs()?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+document.addEventListener('fullscreenchange',()=>{fsIcon();setTimeout(fit,60)});document.addEventListener('webkitfullscreenchange',()=>{fsIcon();setTimeout(fit,60)});
+/* overview */
+const ov=document.getElementById('ov'),g=ov.querySelector('.g');
+function buildOv(){if(g.childElementCount)return;S.forEach((s,i)=>{const c=document.createElement('div');c.className='c'+(i===cur?' cur':'');c.innerHTML=`<iframe src="${s.src}" tabindex="-1" loading="lazy"></iframe><span>${i+1} · ${s.title||''}</span>`;c.onclick=()=>{show(i);toggleOv(false)};g.appendChild(c)});sizeOv()}
+function sizeOv(){g.querySelectorAll('.c').forEach(c=>{c.querySelector('iframe').style.transform=`scale(${c.clientWidth/1920})`})}
+function toggleOv(on){on=on??!ov.classList.contains('on');if(on)buildOv();ov.classList.toggle('on',on);if(on)sizeOv()}
+addEventListener('resize',()=>ov.classList.contains('on')&&sizeOv());
+/* keys — the same set works from inside a slide through bridge.js */
+function key(k){
+  if(ov.classList.contains('on')){if(k==='Escape'||k==='g'||k==='G'||k==='o'||k==='O')toggleOv(false);else if(k==='ArrowRight')show(cur+1);else if(k==='ArrowLeft')show(cur-1);else if(k===' '||k==='Enter')toggleOv(false);return}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k))go(1);
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k))go(-1);
+  else if(k==='Home')show(0);else if(k==='End')show(N-1);
+  else if(k==='f'||k==='F')toggleFs();
+  else if(k==='g'||k==='G'||k==='o'||k==='O')toggleOv(true);
+  wake()}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageDown','PageUp',' ','Home','End','f','F','g','G','o','O','Enter','Backspace','Escape'].includes(k)){if(k!=='Escape')e.preventDefault();key(k)}});
+/* swipe and sideways scroll — one move per gesture */
+let wx=0,wlock=0;
+function wheel(dx){if(Date.now()<wlock)return;wx+=dx;if(Math.abs(wx)>90){go(wx>0?1:-1);wx=0;wlock=Date.now()+700}clearTimeout(wheel.t);wheel.t=setTimeout(()=>wx=0,180)}
+addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))wheel(e.deltaX)},{passive:true});
+let tx=null,ty=0;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
+addEventListener('message',e=>{const m=e.data||{};if(m.deck==='key')key(m.key);else if(m.deck==='go')go(m.d);else if(m.deck==='wheel')wheel(m.dx);else if(m.deck==='move')wake()});
+/* toolbar and cursor rest after two seconds without movement */
+let idleT;function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2200)}
+addEventListener('mousemove',wake);wake();
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+document.getElementById('fs').onclick=toggleFs;document.getElementById('grid').onclick=()=>toggleOv(true);document.getElementById('count').onclick=()=>toggleOv(true);
+addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1,true));
+show((parseInt(location.hash.slice(1))||1)-1,true);
+})();
+</script></body></html>
