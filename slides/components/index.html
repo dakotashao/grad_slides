@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foam · Components</title>
+<style>
+@font-face{font-family:IT;src:url(../foam/fonts/inter-tight-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:IT;src:url(../foam/fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:IT;src:url(../foam/fonts/inter-tight-latin-500-normal.woff2);font-weight:500}
+:root{--ink:#ece4d8;--glass2:rgba(255,244,230,.06);--tile:rgba(255,240,225,.035)}
+html,body{margin:0;height:100%;background:#120d0a;overflow:hidden}
+#fit{position:absolute;width:1920px;height:1080px;transform-origin:0 0;font-family:IT,Helvetica,Arial,sans-serif;color:var(--ink)}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;height:56px;padding:0 22px;border-radius:28px;background:var(--glass2);font-size:22px;z-index:5}
+.chip b{font-weight:300;font-size:34px;letter-spacing:-.02em}
+.lab{position:absolute;left:24px;bottom:22px;height:40px;padding:0 16px;border-radius:20px;background:rgba(28,20,15,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;font-size:17px;z-index:5}
+.tile{position:absolute;border-radius:40px;background:var(--tile);overflow:hidden}
+.tile.aura{background:url(../parts/sw/img/aura.jpg) center/cover}
+/* a live piece of a page: the page is loaded whole and only region r shows */
+.clip{position:absolute;overflow:hidden;border-radius:26px}
+.clip iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:transparent}
+.solo{position:absolute;border:0;background:transparent}
+.phone{position:absolute}
+.phone .scr{position:absolute;overflow:hidden;background:#20170f}
+.phone .scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.phone img{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+</style></head><body>
+<div id="fit">
+  <div class="chip" style="left:44px;top:24px"><b>02</b>Components</div>
+</div>
+<script>
+const F=document.getElementById('fit');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);F.style.left=(innerWidth-1920*s)/2+'px';F.style.top=(innerHeight-1080*s)/2+'px';F.style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+const SW='../parts/sw/',G=16,X0=32,Y0=100,H=948,WA=620,WB=560,WC=1856-WA-WB-2*G;
+const xA=X0,xB=X0+WA+G,xC=xB+WB+G;
+function tile(x,y,w,h,label,cls=''){const t=document.createElement('div');t.className='tile '+cls;Object.assign(t.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});if(label)t.innerHTML=`<div class="lab">${label}</div>`;F.appendChild(t);return t}
+/* show region r=[x,y,w,h] of a page (laid out at 1280 wide) inside box b=[x,y,w,h] of a tile, scaled to fit */
+function clip(t,src,r,b,round=true){const [rx,ry,rw,rh]=r,[bx,by,bw,bh]=b,s=Math.min(bw/rw,bh/rh),c=document.createElement('div');c.className='clip';
+  Object.assign(c.style,{left:bx+(bw-rw*s)/2+'px',top:by+(bh-rh*s)/2+'px',width:rw*s+'px',height:rh*s+'px',borderRadius:round?'26px':'0'});
+  /* like the course index: a 1280 × 900 window scrolled to the region, so pages that size to the viewport lay out as they do in a browser */
+  const f=document.createElement('iframe');f.src=src;f.setAttribute('scrolling','no');f.style.width='1280px';f.style.height=Math.max(rh+60,900)+'px';
+  const place=()=>{let sy=0;try{f.contentWindow.scrollTo(0,ry);sy=f.contentWindow.scrollY}catch(e){}f.style.transform=`scale(${s}) translate(${-rx}px,${-(ry-sy)}px)`};place();
+  f.addEventListener('load',()=>{place();setTimeout(place,400);setTimeout(place,1500);try{const d=f.contentDocument;
+    const sb=d.createElement('script');sb.src=location.href.replace(/components\/.*$/,'bridge.js');d.body.appendChild(sb)}catch(e){}});
+  c.appendChild(f);t.appendChild(c);return c}
+/* A · search, then the glass pieces together on one ground */
+const tA1=tile(xA,Y0,WA,420,'Search');clip(tA1,SW+'garden/index.html',[28,1191,811,578],[30,24,WA-60,340]);
+const tA2=tile(xA,Y0+420+G,WA,H-420-G,'Menu · Slider','aura');
+clip(tA2,SW+'garden/index.html',[855,1467,397,302],[26,26,300,230]);
+clip(tA2,SW+'garden/index.html',[855,2387,397,210],[340,26,254,160]);
+clip(tA2,SW+'pour.html',[40,320,360,280],[340,200,254,198]);
+/* B · upload, and the loader that fills like foam */
+const tB1=tile(xB,Y0,WB,600,'Upload');clip(tB1,SW+'garden/index.html',[28,3031,604,486],[24,24,WB-48,500]);
+const tB2=tile(xB,Y0+600+G,WB,H-600-G,'Progress');clip(tB2,SW+'proposal/index.html',[60,5489,376,240],[24,20,WB-48,260]);
+/* C · navigation on a phone, seen close; the list with room around it */
+const tC1=tile(xC,Y0,WC,560,'Navigation','aura');
+{const P=1200,ph=document.createElement('div');ph.className='phone';const PH=P*1359/1200;Object.assign(ph.style,{width:P+'px',height:PH+'px',left:(64-.2704*P)+'px',top:(54-.0601*PH)+'px'});
+ const sw=.4592*P,sh=.8806*PH,sc=sw/430,scr=document.createElement('div');scr.className='scr';Object.assign(scr.style,{left:.2704*P+'px',top:.0601*PH+'px',width:sw+'px',height:sh+'px',borderRadius:sw*.13+'px'});
+ const f=document.createElement('iframe');f.src=SW+'soapnav/side.html';f.style.width='430px';f.style.height=sh/sc+'px';f.style.transform=`scale(${sc})`;scr.appendChild(f);
+ f.addEventListener('load',()=>{try{const d=f.contentDocument,sb=d.createElement('script');sb.src=location.href.replace(/components\/.*$/,'bridge.js');d.body.appendChild(sb)}catch(e){}});
+ ph.appendChild(scr);const im=document.createElement('img');im.src='img/iphone14.png';im.alt='';ph.appendChild(im);tC1.appendChild(ph);tC1.appendChild(tC1.querySelector('.lab'))}
+const tC2=tile(xC,Y0+560+G,WC,H-560-G,'List');
+{const f=document.createElement('iframe');f.className='solo';f.src='../parts/foam/index.html?solo=x1';Object.assign(f.style,{left:'40px',top:'14px',width:WC-80+'px',height:(H-560-G-28)+'px'});tC2.appendChild(f);
+ f.addEventListener('load',()=>{try{const d=f.contentDocument,sb=d.createElement('script');sb.src=location.href.replace(/components\/.*$/,'bridge.js');d.body.appendChild(sb)}catch(e){}})}
+</script>
+<script src="../bridge.js"></script>
+</body></html>

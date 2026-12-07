@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soapwort — components</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#0e0d0b;color:#ece4d8;font:400 15px "Inter Tight",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:240px 1fr}
+nav{height:100vh;padding:30px 14px 30px 18px;display:flex;flex-direction:column;gap:2px;border-right:1px solid rgba(255,244,230,.06)}
+.brand{font-size:19px;margin:0 12px 2px}.sub{font-size:12px;color:rgba(236,228,216,.42);margin:0 12px 26px}
+nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:12px;font-size:14px;color:rgba(236,228,216,.6);display:flex;gap:10px;align-items:center;transition:background .2s,color .2s}
+nav button span{width:28px;color:rgba(236,228,216,.32);font-variant-numeric:tabular-nums}
+nav button i{margin-left:auto;font-style:normal;font-size:11px;color:rgba(236,228,216,.32)}
+nav button:hover{color:#ece4d8;background:rgba(255,244,230,.05)}nav button.on{color:#ece4d8;background:rgba(255,244,230,.1)}
+main{height:100vh;overflow:auto;padding:30px 36px 60px}
+h1{font-size:26px;font-weight:300;margin:0 0 26px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 18px;align-items:start}
+.t{min-width:0}.box{position:relative;width:100%;border-radius:16px;overflow:hidden;background:rgba(255,244,230,.035)}
+.clip{position:absolute;top:0;overflow:hidden}.clip iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.cap{margin-top:10px;font-size:13px;color:rgba(236,228,216,.55)}
+.note{max-width:620px;font-size:16px;line-height:1.6;color:rgba(236,228,216,.82)}
+.note .wip{display:inline-block;font-size:12px;letter-spacing:.04em;padding:5px 12px;border-radius:99px;background:rgba(255,244,230,.08);color:rgba(236,228,216,.7);margin-bottom:22px}
+.note p{margin:0 0 16px}.note h3{font-weight:400;font-size:13px;color:rgba(236,228,216,.45);margin:28px 0 8px}.note{padding-bottom:40px}
+.note ol{padding-left:20px;margin:0}.note li{margin:0 0 10px;padding-left:4px}.note i{color:rgba(236,228,216,.6)}.note b{font-weight:500;color:rgba(236,228,216,.95)}
+.note table{border-collapse:collapse;width:100%;font-size:14px;margin:4px 0 8px}.note th,.note td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(236,228,216,.08);vertical-align:top}.note th{font-weight:400;color:rgba(236,228,216,.45);font-size:12px}.note a{color:rgba(236,228,216,.9)}.note .tag{font-size:12px;color:rgba(236,228,216,.5)}
+</style></head><body>
+<nav><div class="brand">Soapwort</div><div class="sub">IXD-404 · work in progress</div><button id="nb"><span>·</span>To Dan</button><button id="pb"><span>·</span>Proposal</button><button id="lb"><span>·</span>Last week</button><div style="height:14px"></div><button data-i="0"><span>W1</span>Progress indicators<i>5</i></button><button data-i="1"><span>W3</span>Selectors<i>6</i></button><button data-i="2"><span>W4</span>Sliders<i>2</i></button><button data-i="3"><span>W5</span>List<i>1</i></button><button data-i="4"><span>W6</span>Menu<i>4</i></button><button data-i="5"><span>W7</span>Toolbar<i>1</i></button><button data-i="6"><span>W9</span>Navigation<i>2</i></button><button data-i="7"><span>W10</span>Text input<i>6</i></button><div style="height:14px"></div><button data-i="8"><span></span>Other explorations<i>5</i></button></nav>
+<main><div id="lastwk" hidden style="height:calc(100vh - 60px);position:relative;border-radius:18px;overflow:hidden;background:#000"><iframe data-src="https://dakotashao.github.io/adv_interface_wk10/" style="width:100%;height:100%;border:0"></iframe><a href="https://dakotashao.github.io/adv_interface_wk10/" target="_blank" style="position:absolute;right:16px;bottom:14px;background:rgba(20,18,16,.8);color:#ece4d8;text-decoration:none;font-size:13px;padding:8px 14px;border-radius:99px">dakotashao.github.io/adv_interface_wk10 ↗</a></div><div class="note" id="prop" hidden><div class="wip">Final project proposal · draft</div>
+<h3>1 · Title and description</h3>
+<p><b>Foam</b> — a family of interactive UI components that all follow the physical rules of foam, shown through Soapwort, a fictional skincare brand.</p>
+<p>Format: a collection of components, brought together in one interactive Soapwort site where every component is in use, plus a component index like this page.</p>
+<h3>2 · Concept statement</h3>
+<p>When Google introduced Material Design in 2014, its first principle was "Material is the metaphor." I'm applying the same method with foam. Foam's physical behavior, swelling, making room, sharing walls, merging and popping, becomes one set of rules every component follows. That's what holds the collection together: each piece works on its own, and each one reads as part of the same family.</p>
+<p>Soapwort, named after a plant that lathers in water, gives the components real content and a reason for the material.</p>
+<h3>4 · Component inventory</h3>
+<table><tr><th>Week</th><th>Component</th><th>Status</th></tr>
+<tr><td>W1</td><td>Progress indicators: bubble loader, progress bar, upload</td><td>Done</td></tr>
+<tr><td>W2</td><td>Badges &amp; tooltips: plain and rich tooltip</td><td>Planned</td></tr>
+<tr><td>W3</td><td>Selectors: toggle, checkbox, radio in a list</td><td>Done</td></tr>
+<tr><td>W4</td><td>Sliders: stepped and continuous</td><td>Done</td></tr>
+<tr><td>W5</td><td>List: leading slot, one or two lines, trailing slot</td><td>Done</td></tr>
+<tr><td>W6</td><td>Menu: icon chain, foam stack</td><td>Done</td></tr>
+<tr><td>W7</td><td>Toolbar: ritual player</td><td>Done</td></tr>
+<tr><td>W8</td><td>Buttons: three emphasis levels, icon and text</td><td>Planned</td></tr>
+<tr><td>W9</td><td>Navigation: sidebar, expanded and collapsed</td><td>Done</td></tr>
+<tr><td>W10</td><td>Text input: Ask our garden, with search, attachments, link and suggestions</td><td>Done</td></tr></table>
+<p class="tag">Next for every component: full states (default, hover, pressed, selected, disabled) and a spec shown inside the prototype.</p>
+<h3>5 · Visual and interaction language</h3>
+<p>Every component follows the same foam rules, each checked against an established UI principle:</p>
+<table><tr><th>Foam property</th><th>UI rule</th><th>Principle</th></tr>
+<tr><td>Swells and shrinks</td><td>Scale shows priority</td><td>Visual hierarchy</td></tr>
+<tr><td>Neighbors make room</td><td>Others reflow but stay visible</td><td>Focus with context</td></tr>
+<tr><td>Shared wall</td><td>Touching bubbles are one group</td><td>Gestalt, common region</td></tr>
+<tr><td>Cells merge</td><td>A merged shape marks a selected range</td><td>Gestalt, connectedness</td></tr>
+<tr><td>Size</td><td>Bigger means more</td><td>Size as a visual variable</td></tr>
+<tr><td>Pops</td><td>A pop confirms the end of an action</td><td>Visibility of system status</td></tr></table>
+<p><b>Motion.</b> Every motion has a purpose: informative, focused or expressive (Material). Frequent actions get a quiet, productive mode; rare moments get the full expressive mode (IBM Carbon).</p>
+<p><b>Look.</b> Warm, tinted dark and soft plant photography; white glass surfaces; Inter Tight; one shape family, the bubble, paired with plain capsules where text needs room.</p>
+<p><b>Past work.</b> The language started in my W9 navigation sidebar, <a href="https://dakotashao.github.io/adv_interface_wk10/" target="_blank">Breath</a>, and was first proposed in <a href="https://dakotashao.github.io/adv_interface_wk10/foam-vision/" target="_blank">Foam vision</a>. This week's <a href="https://dakotashao.github.io/adv_interface_wk11/garden/" target="_blank">Ask our garden</a> shows it working as a full text input.</p>
+<h3>7 · Tools and technical plan</h3>
+<p><b>Build.</b> HTML, SVG and JavaScript. I prototype with Claude, and I plan to use Cursor to fine-tune: aligning every component's motion and response to one shared set of spring settings, sizes and spacing. One shared foam engine and component kit keeps every piece consistent.</p>
+<p><b>Publish.</b> GitHub Pages: each week in its own repo, and the final collected at one link.</p>
+<p><b>Depends on.</b> Inter Tight (Google Fonts), the Web Audio API for sound, and plant and texture photography. No framework; a few core components may also be rebuilt in React.</p>
+</div><div class="note" id="note" hidden><div class="wip">Work in progress</div>
+<h3>1 · Which direction</h3><p>Last week I showed you two directions. After thinking about it, I decided to go with the bubble one, the foam system.</p>
+<h3>2 · The brand</h3><p>I'm putting the system inside a fictional skincare brand called Soapwort. Every customer mixes their own formula, so no two bottles are quite the same. You mix a bottle on the website, use it every night with the app, notice how your skin feels, and the next bottle shifts a little.</p>
+<h3>3 · How I'll present it</h3><p>I'm designing the elements this brand might use, and presenting them the way a studio would present work for a client.</p>
+<h3>4 · Where this week fits</h3><p>This week's text input is one of those components. It's the ingredient search on the website. Inside it I also designed some of the component types from earlier in the course, like the menu, the radio and the loader, all in the same visual language.</p>
+<h3>5 · The components</h3><p>The components on the left are still a work in progress. Right now I'm mainly turning my initial ideas into versions that meet each assignment's requirements.</p>
+<h3>Outside the brand</h3><p>I also tried the same system outside the brand, and there it can get a lot more playful. The bubble can become a voice memo, and in a sound mixer each sound is a bubble, so the louder ones take more room. When it's not tied to a brand, the components can be more interesting.</p>
+<h3>Next: how I'll refine it</h3><p>So far the system has grown through making. Next, I want to ground it in established theory, so every decision has a clear reason behind it.</p><ol>
+<li><b>Material metaphor</b>, <i>from Google Material Design (2014): "Material is the metaphor."</i> Material builds its language on paper and light. I'm using the same method with foam, so the components behave like bubbles rather than flat surfaces.</li>
+<li><b>From material to rules</b>, <i>checked against established UI principles.</i> Each foam behavior should earn its place as good UI, not just look nice. A bubble that swells as it becomes more relevant follows visual hierarchy. Bubbles that touch and share a wall read as one group, like Gestalt's common region. Steps that merge into one shape when you drag across them show a selected range. A bigger bubble for a longer or louder sound uses size to show quantity. And a bubble that pops when you're done makes the end of an action visible.</li>
+<li><b>Purposeful motion</b>, <i>from Material's motion principles: informative, focused, expressive.</i> I'll check every foam motion against these three. For example, bubbles that breathe while idle tell the user nothing, so only bubbles that are in progress should breathe.</li>
+<li><b>Productive and expressive modes</b>, <i>from IBM Carbon, plus frequency of use (Emil Kowalski, Linear).</i> Frequent actions like hovering or toggling get quiet, quick foam. Rare moments, like finishing a ritual, get the full expressive version.</li></ol>
+<p>The goal is to turn this into a system that holds up in my portfolio, not just a visual style.</p>
+<h3>6 · Questions for you</h3><p>I'd love your advice on a few things:</p><ol>
+<li><b>Theory.</b> I know you have a deep understanding of design theory and a lot of experience in the industry. If I want to turn this into a project I can present in my portfolio, which direction would you recommend I refine it in, from a theory point of view? Do the theories I'm borrowing hold up, and are there others you'd recommend I look into? That way, as I keep working on my other UI components, I can think them through more carefully from these angles too.</li>
+<li><b>What's missing.</b> Looking at what I have so far, what's missing for this to be a strong portfolio piece? Should I push the creative idea of foam itself, how foam connects to the brand, or the rigor behind it, meaning the theory and the standards I hold as a UI designer?</li>
+<li><b>The brand.</b> To fit the brand, some components have to stay quiet, since a website or app can't use every motion. Do you think the brand helps, or holds the components back?</li>
+</ol></div><h1 id="h"></h1><div class="g" id="g"></div></main>
+<script>
+const G=[["Progress indicators", [{"n": "Mixing your first bottle", "src": "webmix.html", "r": "0,0,760,450", "c": 7}, {"n": "Mixing your bottle", "src": "proposal/index.html", "r": "60,5439,376,290", "c": 5}, {"n": "Progress", "src": "bar.html", "r": "0,0,400,170", "c": 6}, {"n": "Upload", "src": "garden/index.html", "r": "28,2981,604,536", "c": 6}, {"n": "Countdown \u2014 Mask", "src": "photo/index.html", "r": "470,129,340,676", "c": 4}]], ["Selectors", [{"n": "Toggle \u00b7 Checkbox \u00b7 Radio \u2014 Ritual, Leave out, Texture", "src": "pair2.html", "r": "106,40,1068,420", "c": 12}, {"n": "Toggle \u00b7 Checkbox \u00b7 Radio \u2014 Your ritual, Texture", "src": "soapsel/oth.html", "r": "51,2787,1178,612", "c": 6}, {"n": "Checkbox \u00b7 Radio \u00b7 Toggle \u2014 Steps, Pace", "src": "soapsel/fs.html", "r": "78,40,1123,560", "c": 6}, {"n": "Checkbox \u2014 Check-in", "src": "checkfeel.html", "r": "40,40,360,720", "c": 4}, {"n": "Radio \u2014 How much?", "src": "weeks_pure.html", "r": "654,4516,586,439", "c": 8}, {"n": "Filter \u2014 Skin", "src": "garden/index.html", "r": "28,2337,811,628", "c": 8}]], ["Sliders", [{"n": "Stepped \u2014 Strength", "src": "proposal/dose.html", "r": "40,40,376,290", "c": 7}, {"n": "Continuous + stepped \u2014 Tonight\u2019s pour", "src": "pour.html", "r": "40,40,360,740", "c": 5}]], ["List", [{"n": "Bottle", "src": "lst4.html", "r": "427,84,427,782", "c": 12}]], ["Menu", [{"n": "Skin \u2014 icon chain", "src": "garden/index.html", "r": "855,1141,397,260", "c": 6}, {"n": "Skin \u2014 foam stack", "src": "garden/index.html", "r": "855,1417,397,352", "c": 6}, {"n": "Add \u2014 icon chain", "src": "garden/index.html", "r": "855,2337,397,260", "c": 6}, {"n": "Add \u2014 foam stack", "src": "garden/index.html", "r": "855,2613,397,352", "c": 6}]], ["Toolbar", [{"n": "Ritual player", "src": "r3.html", "r": "40,2245,1200,780", "c": 12}]], ["Navigation", [{"n": "Sidebar", "src": "soapnav/side.html", "r": "44,34,400,520", "c": 12}, {"n": "Pager", "src": "garden/index.html", "r": "648,3257,604,260", "c": 12}]], ["Text input", [{"n": "Ask our garden", "src": "garden/index.html", "r": "28,77,1224,895", "c": 12}, {"n": "Search", "src": "garden/index.html", "r": "28,1141,811,628", "c": 12}, {"n": "Link", "src": "garden/index.html", "r": "28,1785,1224,260", "c": 12}, {"n": "Suggestions", "src": "garden/index.html", "r": "28,2061,1224,260", "c": 12}, {"n": "Attachments", "src": "garden/index.html", "r": "648,2981,604,260", "c": 6}, {"n": "Give it a name", "src": "namer.html", "r": "40,15448,1200,542", "c": 12}]], ["Other explorations", [{"n": "Blow", "src": "sound/s1.html", "r": "855,36,389,620", "c": 6}, {"n": "Focus mix", "src": "sound/s3.html#ctl=0&fit=c", "r": "36,36,389,660", "c": 6}, {"n": "Memos", "src": "sound/s3.html#ctl=0&fit=c", "r": "445,36,389,660", "c": 6}, {"n": "Tempo", "src": "sound/s3.html#ctl=0&fit=c", "r": "855,36,389,660", "c": 6}, {"n": "Soapwort site \u00b7 Hazy dark", "src": "oth/site/site.html#dark", "full": true, "c": 12}]]],B=[...document.querySelectorAll('nav button[data-i]')],g=document.getElementById('g');
+function fit(t){const [x,y,w,h]=t.dataset.r.split(',').map(Number),box=t.querySelector('.box'),cl=t.querySelector('.clip'),f=cl.querySelector('iframe');
+ const BW=box.clientWidth,maxH=innerHeight-150,s=Math.min(BW/w,maxH/h,1.6);box.style.height=h*s+'px';cl.style.width=w*s+'px';cl.style.height=h*s+'px';cl.style.left=(BW-w*s)/2+'px';
+ f.style.width='1280px';f.style.height=Math.max(h+60,900)+'px';let sy=0;try{f.contentWindow.scrollTo(0,y);sy=f.contentWindow.scrollY}catch(e){}
+ f.style.transform=`scale(${s}) translate(${-x}px,${-(y-sy)}px)`}
+const NB=document.getElementById('nb'),NT=document.getElementById('note'),PB=document.getElementById('pb'),PT=document.getElementById('prop'),LB=document.getElementById('lb'),LT=document.getElementById('lastwk');
+function hideTop(){[NB,PB,LB].forEach(b=>b.classList.remove('on'));[NT,PT,LT].forEach(d=>d.hidden=true)}
+function showLast(){B.forEach(b=>b.classList.remove('on'));hideTop();LB.classList.add('on');LT.hidden=false;const f=LT.querySelector('iframe');if(!f.src)f.src=/github\.io$/.test(location.hostname)?f.dataset.src:'wk10/index.html';document.getElementById('h').textContent='';g.innerHTML='';history.replaceState(null,'',location.pathname+'#w')}
+function showProp(){B.forEach(b=>b.classList.remove('on'));hideTop();PB.classList.add('on');PT.hidden=false;document.getElementById('h').textContent='';g.innerHTML='';history.replaceState(null,'',location.pathname+'#p')}
+function showNote(){B.forEach(b=>b.classList.remove('on'));hideTop();NB.classList.add('on');NT.hidden=false;document.getElementById('h').textContent='';g.innerHTML='';history.replaceState(null,'',location.pathname)}
+function show(i){hideTop();B.forEach((b,j)=>b.classList.toggle('on',j===i));document.getElementById('h').textContent=G[i][0];g.innerHTML='';
+ G[i][1].forEach(c=>{if(c.full){/* a whole page you can scroll and click through */const t=document.createElement('div');t.className='t';t.style.gridColumn='span 12';t.style.position='relative';t.innerHTML=`<div style="height:calc(100vh - 140px);border-radius:18px;overflow:hidden;background:#000"><iframe src="${c.src}" style="width:100%;height:100%;border:0"></iframe></div><a href="https://dakotashao.github.io/adv_interface_wk11/soapwort/${c.src}" target="_blank" style="position:absolute;right:16px;bottom:44px;background:rgba(20,18,16,.8);color:#ece4d8;text-decoration:none;font-size:13px;padding:8px 14px;border-radius:99px">Open in new window ↗</a><div class="cap">${c.n}</div>`;g.appendChild(t);return}const t=document.createElement('div');t.className='t';t.style.gridColumn='span '+c.c;t.dataset.r=c.r;
+  t.innerHTML=`<div class="box"><div class="clip"><iframe></iframe></div></div><div class="cap">${c.n}</div>`;g.appendChild(t);
+  const f=t.querySelector('iframe');f.addEventListener('load',()=>{try{const d=f.contentDocument,s=d.createElement('style');s.textContent='.cap,.ct>.cl{visibility:hidden!important}html,body{overflow:hidden!important;scrollbar-width:none}::-webkit-scrollbar{display:none}';d.head.appendChild(s);
+   d.addEventListener('wheel',e=>{e.preventDefault();document.querySelector('main').scrollBy(0,e.deltaY)},{passive:false,capture:true})}catch(e){}fit(t);[300,800,1600,3000].forEach(n=>setTimeout(()=>fit(t),n))});
+  fit(t);f.src=c.src;new ResizeObserver(()=>fit(t)).observe(t)});
+ document.querySelector('main').scrollTop=0;history.replaceState(null,'','#'+i)}
+B.forEach((b,i)=>b.onclick=()=>show(i));NB.onclick=showNote;PB.onclick=showProp;LB.onclick=showLast;location.hash==='#w'?showLast():location.hash==='#p'?showProp():location.hash?show(+location.hash.slice(1)):showNote();
+</script></body></html>
