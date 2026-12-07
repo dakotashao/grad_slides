@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foam · Components</title>
+<style>
+@font-face{font-family:IT;src:url(../foam/fonts/inter-tight-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:IT;src:url(../foam/fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:IT;src:url(../foam/fonts/inter-tight-latin-500-normal.woff2);font-weight:500}
+:root{--ink:#ece4d8}
+html,body{margin:0;height:100%;background:#0b0806;overflow:hidden}
+#fit{position:absolute;width:1920px;height:1080px;transform-origin:0 0;font-family:IT,Helvetica,Arial,sans-serif;color:var(--ink)}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;height:56px;padding:0 22px;border-radius:28px;background:rgba(255,244,230,.06);font-size:22px;z-index:5}
+.chip b{font-weight:300;font-size:34px;letter-spacing:-.02em}
+.lab{position:absolute;left:22px;bottom:20px;height:36px;padding:0 15px;border-radius:18px;background:rgba(20,15,11,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;font-size:16px;z-index:5;color:#f3ede4}
+.lab.dk{background:rgba(255,250,240,.5);color:#2a2018}
+.tile{position:absolute;border-radius:36px;overflow:hidden;isolation:isolate}
+.tile .g{position:absolute;inset:-60px;background-position:center;background-size:cover;z-index:-1}
+.clip{position:absolute;overflow:hidden}
+.clip iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:transparent}
+.solo{position:absolute;border:0;background:transparent}
+.phone{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.phone .scr{position:absolute;overflow:hidden;background:#20170f}
+.phone .scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.phone img{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+</style></head><body>
+<div id="fit">
+  <div class="chip" style="left:44px;top:24px"><b>02</b>Components</div>
+</div>
+<script>
+const F=document.getElementById('fit');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);F.style.left=(innerWidth-1920*s)/2+'px';F.style.top=(innerHeight-1080*s)/2+'px';F.style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+const SW='../parts/sw/',IMG=SW+'img/',GD=SW+'garden/index.html',BR=new URL('../bridge.js',location.href).href;
+
+/* grounds: a few kinds only — one botanical photo, skin, the warm aura, near-black, and one lime moment */
+const GROUND={
+  herb:{img:'sw2_herb8.jpg',blur:14,tint:'rgba(20,24,16,.28)'},
+  skin:{img:'sw2_clay4.jpg',blur:6,tint:'rgba(70,40,25,.18)'},
+  aura:{img:'aura.jpg',blur:0},
+  foam:{img:'sw2_foam2.jpg',blur:18,tint:'rgba(30,20,12,.30)'},
+  dark:{color:'#1e1712'},
+  bloom:{img:'sw2_bloom4.jpg',blur:16,tint:'rgba(10,8,6,.15)'},
+  lime:{color:'#dce48c',dark:true}
+};
+function tile(x,y,w,h,label,gk){const t=document.createElement('div'),g=GROUND[gk];t.className='tile';Object.assign(t.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  const gd=document.createElement('div');gd.className='g';
+  if(g.img){gd.style.backgroundImage=(g.tint?`linear-gradient(${g.tint},${g.tint}),`:'')+`url(${IMG+g.img})`;if(g.blur)gd.style.filter=`blur(${g.blur}px)`}else gd.style.background=g.color;
+  t.appendChild(gd);if(label)t.insertAdjacentHTML('beforeend',`<div class="lab${g.dark?' dk':''}">${label}</div>`);F.appendChild(t);return t}
+
+/* the source pages, with their own cards, scene photos and grain removed so only the component is left */
+const BARE='html,body{background:transparent!important}.o,.sc .o,section,.st,.ct{background:transparent!important;box-shadow:none!important;border:0!important}.pbg,.pshade,.sc .lab,.bgp,.sb{display:none!important}body::after{display:none!important}.phone{background:transparent!important;box-shadow:none!important}';
+function inject(f,css){f.addEventListener('load',()=>{try{const d=f.contentDocument;if(css){const st=d.createElement('style');st.textContent=css;d.head.appendChild(st)}const sb=d.createElement('script');sb.src=BR;d.body.appendChild(sb)}catch(e){}})}
+/* show region r=[x,y,w,h] (relative to the element sel, or the page) of a 1280-wide page, scaled into box b=[x,y,w,h] of a tile */
+function piece(t,src,sel,r,b,css=''){const [rx,ry,rw,rh]=r,[bx,by,bw,bh]=b,s=Math.min(bw/rw,bh/rh),c=document.createElement('div');c.className='clip';
+  Object.assign(c.style,{left:bx+(bw-rw*s)/2+'px',top:by+(bh-rh*s)/2+'px',width:rw*s+'px',height:rh*s+'px'});
+  const f=document.createElement('iframe');f.src=src;f.setAttribute('scrolling','no');f.style.width='1280px';f.style.height=Math.max(rh+120,900)+'px';
+  let ox=0,oy=0;const place=()=>{let sy=0;try{const w=f.contentWindow;if(sel){const e=w.document.querySelector(sel);if(e){const q=e.getBoundingClientRect();ox=q.left+w.scrollX;oy=q.top+w.scrollY}}w.scrollTo(0,oy+ry-40);sy=w.scrollY}catch(e){}f.style.transform=`scale(${s}) translate(${-(ox+rx)}px,${-(oy+ry-sy)}px)`};
+  place();inject(f,BARE+css);f.addEventListener('load',()=>{place();setTimeout(place,400);setTimeout(place,1500)});c.appendChild(f);t.appendChild(c);return c}
+
+/* layout: 1856 × 948 under the chip, gutter 16 */
+const G=16,X0=32,Y0=100,H=948,W1=600,W2=480,W3=1856-W1-W2-2*G,x1=X0,x2=X0+W1+G,x3=x2+W2+G,HT=566,HB=H-HT-G,w3=(W3-G)/2,w1=(W1-G)/2;
+
+/* 1 · search on the botanical photo; under it the two menus, skin on skin */
+const tS=tile(x1,Y0,W1,HT,'Search','herb');piece(tS,GD,'.st[data-solo=field]',[30,16,750,540],[36,36,W1-72,HT-110]);
+const tM=tile(x1,Y0+HT+G,w1,HB,'Menu · Skin','bloom');piece(tM,GD,'.st[data-solo=skin][data-sk="1"]',[40,20,210,262],[30,28,w1-60,HB-96]);
+const tA=tile(x1+w1+G,Y0+HT+G,w1,HB,'Menu · Add','dark');piece(tA,GD,'.st[data-solo=plus][data-sk="1"]',[40,28,320,232],[26,40,w1-52,HB-120]);
+
+/* 2 · navigation: the whole phone, standing in the column */
+const tN=tile(x2,Y0,W2,H,'Navigation','foam');
+{const P=760,PH=P*1359/1200,ph=document.createElement('div');ph.className='phone';
+ /* screen sits at .2704/.0601 of the frame, .4592 × .8806 of it */
+ const sw=.4592*P,sh=.8806*PH,left=(W2-sw)/2-.2704*P,top=92-.0601*PH;Object.assign(ph.style,{width:P+'px',height:PH+'px',left:left+'px',top:top+'px'});
+ const sc=sw/430,scr=document.createElement('div');scr.className='scr';Object.assign(scr.style,{left:.2704*P+'px',top:.0601*PH+'px',width:sw+'px',height:sh+'px',borderRadius:sw*.13+'px'});
+ const f=document.createElement('iframe');f.src=SW+'soapnav/side.html';f.style.width='430px';f.style.height=sh/sc+'px';f.style.transform=`scale(${sc})`;inject(f,'');scr.appendChild(f);
+ ph.appendChild(scr);const im=document.createElement('img');im.src='img/iphone14.png';im.alt='';ph.appendChild(im);tN.insertBefore(ph,tN.querySelector('.lab'))}
+
+/* 3 · upload and list; the slider and the bottle under them */
+const tU=tile(x3,Y0,w3,HT,'Upload','aura');piece(tU,GD,'.st[data-solo=upload]',[80,20,445,445],[24,60,w3-48,HT-150]);
+const tL=tile(x3+w3+G,Y0,w3,HT,'List','dark');
+{const f=document.createElement('iframe');f.className='solo';f.src='../parts/foam/index.html?solo=x1';Object.assign(f.style,{left:'-50px',top:'20px',width:w3+100+'px',height:HT-90+'px'});inject(f,'');tL.appendChild(f)}
+const tP=tile(x3,Y0+HT+G,w3,HB,'Slider','dark');piece(tP,SW+'pour.html',null,[40,320,360,280],[30,26,w3-60,HB-96]);
+const tB=tile(x3+w3+G,Y0+HT+G,w3,HB,'Progress','aura');piece(tB,SW+'proposal/index.html','.ct',[14,53,348,230],[24,24,w3-48,HB-90]);
+</script>
+<script src="../bridge.js"></script>
+</body></html>
