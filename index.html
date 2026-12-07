@@ -8,11 +8,11 @@
 :root{--bg:#0d0907;--ink:#ece4d8;--dim:rgba(236,228,216,.5);--cell:rgba(255,240,225,.09);--cellh:rgba(255,240,225,.16);--accent:#dce48c;--accentInk:#1d1912}
 html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:IT,"Inter Tight",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 body.idle{cursor:none}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage{position:absolute;inset:0}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s;transform:translateX(0)}
 .slide.on{opacity:1;visibility:visible;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .slide.left{transform:translateX(-60px)}.slide.right{transform:translateX(60px)}
-.slide iframe{width:1920px;height:1080px;border:0;display:block;background:var(--bg)}
+.slide iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
 /* toolbar: one membrane, capsules inside — appears when the pointer moves, rests out of sight */
 #bar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);display:flex;align-items:center;gap:6px;padding:6px;border-radius:40px;background:rgba(28,22,18,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .35s,transform .35s;z-index:10}
 body.idle #bar,body.hidebar #bar{opacity:0;transform:translate(-50%,14px);pointer-events:none}
@@ -54,7 +54,8 @@ const S=window.SLIDES||[],N=S.length,stage=document.getElementById('stage'),els=
 let cur=0;
 S.forEach((s,i)=>{const d=document.createElement('div');d.className='slide right';d.dataset.i=i;stage.appendChild(d);els.push(d)});
 const load=i=>{const d=els[i];if(!d||d.firstChild)return;const f=document.createElement('iframe');f.src=S[i].src;f.title=S[i].title||('Slide '+(i+1));f.setAttribute('allow','fullscreen');d.appendChild(f)};
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+/* each slide fills the whole window and fits its own 1920 × 1080 layout inside, on its own background — so no bars on screens that are not 16:9 */
+function fit(){}
 addEventListener('resize',fit);fit();
 function show(i,fromHash){i=Math.max(0,Math.min(N-1,i));const dir=i>=cur?1:-1;cur=i;
   els.forEach((d,j)=>{d.classList.toggle('on',j===i);d.classList.toggle('left',j<i);d.classList.toggle('right',j>i)});
