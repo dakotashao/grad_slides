@@ -77,11 +77,11 @@ card(tile(x1+w1+G,Y0+HT+G,w1,HB,'Menu · Add'),'.st[data-solo=plus][data-sk="3"]
 
 /* 2 · sign in: the number → code → in flow, playing itself. ?ph= picks how the phone is shown:
    a · the screen as drawn, on the foam photo   b · a real phone, no tile   c · a glass screen that melts into the photo */
-const PH=new URLSearchParams(location.search).get('ph')||'a',CODE_URL='../parts/oth/code_n.html',AUTO=[new URL('../parts/oth/auto.js',location.href).href];
+const PH=new URLSearchParams(location.search).get('ph')||'b',CODE_URL='../parts/oth/code_n.html',AUTO=[new URL('../parts/oth/auto.js',location.href).href];
 const FLOWCSS=bg=>`html,html body{background:transparent!important;overflow:hidden!important}.top,header.hd{display:none!important}body::after{display:none!important}.tile[data-c^=Flow]{position:fixed!important;left:0!important;top:0!important;width:500px!important;height:600px!important;aspect-ratio:auto!important;z-index:99999!important;border-radius:0!important;background:${bg}!important;margin:0!important}`;
 if(PH==='b'){const t=tile(x2,Y0,W2,H,'Sign in'),P=800,PHH=P*1359/1200,sw=.4592*P;
-  phone(t,P,(W2-sw)/2-.2704*P,(H-PHH)/2+10,(scr,sw,sh)=>{scr.style.background='#1a1918';const k=sw/276,f=document.createElement('iframe');f.src=CODE_URL;f.setAttribute('scrolling','no');
-   Object.assign(f.style,{width:'500px',height:'600px',transform:`scale(${k}) translate(-112px,-27px)`});inject(f,FLOWCSS('#1a1918'),AUTO);scr.appendChild(f)})}
+  phone(t,P,(W2-sw)/2-.2704*P,(H-PHH)/2+10,(scr,sw,sh)=>{scr.style.background='#1a1918';const k=sh/546,f=document.createElement('iframe');f.src=CODE_URL;f.setAttribute('scrolling','no');
+   Object.assign(f.style,{width:'500px',height:'600px',transform:`translate(${(sw-276*k)/2}px,0) scale(${k}) translate(-112px,-27px)`});inject(f,FLOWCSS('#1a1918'),AUTO);scr.appendChild(f)})}
 else{const t=tile(x2,Y0,W2,H,'Sign in','foam'),glass=PH==='c';
   const c=piece(t,CODE_URL,null,[112,27,276,546],[28,40,W2-56,H-110],FLOWCSS('transparent')+(glass?'svg.cv path[fill="#191817"],svg.cv path[fill="#1a1918"],svg.cv rect[fill="#1a1918"]{fill-opacity:.3}svg.cv>path[fill="#0b0a09"]:first-child{fill-opacity:0}':''),AUTO);
   c.style.borderRadius=38*parseFloat(c.style.width)/276+'px';
