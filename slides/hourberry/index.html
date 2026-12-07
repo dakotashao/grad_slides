@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hourberry · Slides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap">
+<style>
+  :root{color-scheme:light;--ink:#000;--dim:#CFCFCF;--title:#8E8E93;--panel:#F5F5F5}
+  html,body{margin:0;height:100%;overflow:hidden;background:#2B2B2D}
+  body.embed{background:transparent}
+  .slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .slide>*{position:absolute}
+  .slide.s2{background:#4A3FD8 url(a/appstore-slide.png) center/100% 100% no-repeat}
+  .slide.s0{background:#222 url(a/cover.webp) center/100% 100% no-repeat}
+  .slide.s1{background:#fff}
+  .slide.s1 iframe{left:0;top:0;width:1920px;height:1080px;border:0;display:block;pointer-events:none}
+  .slide[hidden]{display:none!important}
+  .pg{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:6px;display:flex;gap:6px;align-items:center;z-index:9;font:500 13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#9a9aa0}
+  .pg button{width:34px;height:34px;border-radius:99px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+  .pg button:hover{background:rgba(255,255,255,.22)}
+  .pg button:disabled{opacity:.3;cursor:default}
+  body.embed .pg{display:none}
+  /* aligned to the bento board above (54:6160): 46 px margins, left column 46–459, second column from 482 */
+  .wm{left:46px;top:46px;width:275px}
+  .panel{left:482px;top:46px;width:1392px;height:988px;border-radius:26.88px;background:var(--panel)}
+  .ph{left:1027px;top:167px;width:355px;height:746px;border-radius:61px;
+    background:linear-gradient(120deg,#8e8e93 0%,#3a3a3c 14%,#1c1c1e 30%,#5a5a5e 48%,#2c2c2e 62%,#9a9a9f 86%,#48484a 100%);
+    box-shadow:0 36px 80px rgba(30,24,60,.20),0 6px 16px rgba(0,0,0,.12)}
+  .ph::before{content:"";position:absolute;inset:4px;border-radius:57px;background:#050505}
+  .scr{position:absolute;left:10px;top:10px;width:336px;height:727px;border-radius:48px;overflow:hidden;background:#fff}
+  .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+  .scr img.on{opacity:1}
+  .isl{position:absolute;left:127px;top:17px;width:101px;height:30px;border-radius:99px;background:#000}
+  .btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#2c2c2e,#7a7a7f)}
+  /* nav: her deck nav (27:2630) — Inter Regular 20 / 140%, 8 px gap, #CFCFCF / #000 */
+  .nav{left:46px;bottom:46px;width:262px}
+  .nav .it{font-size:20px;line-height:28px;font-weight:400;color:var(--dim);transition:color .35s ease}
+  .nav .it+.it{margin-top:8px}
+  .nav .it.on{color:var(--ink)}
+</style>
+<div class="slide s0" id="s0" role="img" aria-label="Hourberry cover"></div>
+<div class="slide s1" id="s1" hidden><iframe id="hbf" title="Hourberry brand board"></iframe></div>
+<div class="slide" id="slide" hidden>
+  <img class="wm" src="a/wordmark.webp" alt="Hourberry">
+  <div class="panel"></div>
+  <div class="ph"><div class="scr" id="scr"></div><div class="isl"></div>
+    <i class="btn" style="left:-3px;top:135px;height:37px"></i><i class="btn" style="left:-3px;top:194px;height:67px"></i><i class="btn" style="left:-3px;top:276px;height:67px"></i><i class="btn" style="right:-3px;top:209px;height:104px"></i></div>
+  <div class="nav" id="nav"></div>
+</div>
+<div class="slide s2" id="s2" hidden role="img" aria-label="Hourberry is heading to the App Store"></div>
+<div class="pg"><button id="prev" aria-label="Previous slide">‹</button><span id="pn">1 / 4</span><button id="next" aria-label="Next slide">›</button></div>
+<script>
+{
+  // product features, in the order someone uses them on a free evening
+  const F=[
+    {img:'06-me-i-m-free',      h:'I’m Free'},
+    {img:'04-home',             h:'Map'},
+    {img:'07-discover',         h:'Discover'},
+    {img:'spots-m27',           h:'Spots'},
+    {img:'09-make-a-plan',      h:'Make a Plan'},
+    {img:'15-plan-page-joined', h:'Meet Up'},
+    {img:'17-recap',            h:'Recap'}];
+  const q=new URLSearchParams(location.search),P0=+(q.get('p')||0),slide=document.getElementById('slide'),S=[document.getElementById('s0'),document.getElementById('s1'),slide,document.getElementById('s2')];let page=0;
+  if(q.has('embed'))document.body.classList.add('embed');
+  const fit=()=>{const m=q.has('embed')?0:24,s=Math.min((innerWidth-2*m)/1920,(innerHeight-2*m)/1080);
+    S.forEach(el=>{el.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;el.style.borderRadius=m?'14px':'0'})};
+  addEventListener('resize',fit);fit();
+  const scr=document.getElementById('scr'),nav=document.getElementById('nav');
+  const imgs=F.map(f=>{const i=new Image();i.src=`a/${f.img}.webp`;i.alt=f.h;scr.appendChild(i);return i});
+  F.forEach(f=>nav.insertAdjacentHTML('beforeend',`<div class="it">${f.h}</div>`));
+  let cur=0;
+  const show=()=>{imgs.forEach((im,i)=>im.classList.toggle('on',i===cur));[...nav.children].forEach((r,i)=>r.classList.toggle('on',i===cur))};
+  // two slides: ← / → (or click) to move between them
+  const go=d=>{page=Math.max(0,Math.min(S.length-1,page+d));const was=S.findIndex(el=>!el.hidden);S.forEach((el,i)=>el.hidden=i!==page);
+    if(page===1&&was!==1)document.getElementById('hbf').src='hb/index.html';  // replay the board's motion each time it comes up
+    if(q.has('embed'))document.body.style.background=['#222','#fff','#fff','#4A3FD8'][page];document.getElementById('pn').textContent=(page+1)+' / '+S.length;prev.disabled=page===0;next.disabled=page===S.length-1};
+  const prev=document.getElementById('prev'),next=document.getElementById('next');
+  prev.onclick=e=>{e.stopPropagation();go(-1)};next.onclick=e=>{e.stopPropagation();go(1)};go(P0);
+  if(!q.has('embed')){addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+  S.forEach(el=>el.addEventListener('click',e=>go(e.clientX<innerWidth/3?-1:1)));}
+  show();setInterval(()=>{cur=(cur+1)%F.length;show()},3200);
+}
+</script>
+<script src="../bridge.js"></script>
+</body></html>
