@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>24 Hour Home Care</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Inter Tight';src:url(../../fonts/inter-tight-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:'Inter Tight';src:url(../../fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:'Inter Tight';src:url(../../fonts/inter-tight-latin-500-normal.woff2);font-weight:500}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:'Inter Tight',Helvetica,Arial,sans-serif;color:#111214;-webkit-font-smoothing:antialiased}
+
+/* VOICE calm, factual · IDEA a case-study spread · PICTURE the app's own screens and the hand-held hero
+   COLOUR white slide, #f4f4f4 tiles, the app's navy only where the app brings it · TYPE Inter Tight
+   LAYOUT 1920×1080, logo top-left, 32 px margin = 32 px gap */
+:root{color-scheme:light;--ink:#111214;--mute:#8a8a8e;--tile:#f4f4f4;--navy:#011C62}
+
+
+
+
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0}
+.t{position:absolute;border-radius:40px;overflow:hidden;background:var(--tile)}
+.lab{font:500 16px/1.25 'Inter Tight'}
+.mute{color:var(--mute)}
+.logo{position:absolute;left:64px;top:64px;width:260px}
+/* a phone: the app's own screen in a plain dark frame */
+.ph{position:absolute;background:#0b0b0c;padding:10px;border-radius:52px;box-shadow:0 24px 50px rgba(17,18,20,.16)}
+.ph img{display:block;width:100%;border-radius:42px}
+.n{position:absolute;left:40px;bottom:36px;display:flex;gap:14px;align-items:baseline}
+.n b{font:500 16px/1 'Inter Tight';color:var(--mute)}
+.n span{font:400 24px/1.2 'Inter Tight'}
+.me{font:500 14px/1 'Inter Tight';font-style:normal;color:var(--navy);background:#fff;border-radius:99px;padding:8px 12px;margin-left:6px;align-self:center}
+
+/* flows play like on the site: a tap, then the next step crossfades in */
+.flow .scr{position:relative;border-radius:42px;overflow:hidden;aspect-ratio:804/1744}
+.flow .scr img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;opacity:0;transition:opacity .45s ease}
+.flow .scr img.on{opacity:1}
+.tag{position:absolute;left:24px;top:24px;font:500 14px/1 'Inter Tight';color:#0c65c3;background:#dbe8f8;border-radius:99px;padding:8px 12px}
+.tap{position:absolute;z-index:4;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.4);border:2px solid #fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.14),0 6px 16px rgba(0,0,0,.28);opacity:0;transform:scale(1.3);transition:opacity .25s ease,transform .3s ease;pointer-events:none}
+.tap.in{opacity:1;transform:scale(1)} .tap.down{transform:scale(.72);transition-duration:.15s}
+
+/* the two results get the site's blue highlight, sweeping in left to right */
+.hl{background:linear-gradient(#dbe8f8,#dbe8f8) no-repeat 0 0/0% 100%;border-radius:8px;padding:0 6px;margin:0 -2px;
+  color:var(--navy);animation:sweep .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) forwards}
+@keyframes sweep{to{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none;background-size:100% 100%}}
+
+.slide{display:none} .slide.on{display:block}
+/* the highlight waits until this slide is on screen in the deck */
+.hl.big{border-radius:18px;padding:0 14px;margin:0 -4px}
+.hl{animation-play-state:paused} .live .hl{animation-play-state:running}
+
+/* Outcome slide, from the case study on dakotashao.com: the logo as a tilted sticker, three figures, the sponsored-studio seal stamped on */
+.oh{position:absolute;left:58px;top:188px;margin:0;font:400 96px/1.1 'Inter Tight';letter-spacing:-.03em;color:#111214}
+.stk{display:inline-block;vertical-align:-8px;margin-right:14px;padding:16px 26px;border-radius:28px;background:#fff;transform:rotate(-4deg);
+  box-shadow:0 0 0 2px rgba(0,0,0,.06),0 4px 10px rgba(0,0,0,.05),0 28px 50px -24px rgba(1,28,98,.35)}
+.stk svg{display:block;height:64px;width:auto}
+.ob{position:absolute;left:64px;top:340px;width:1240px;margin:0;font:400 32px/1.4 'Inter Tight';color:rgba(0,0,0,.52)}
+.ostat{position:absolute;left:32px;right:32px;top:600px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.ostat>div{position:relative;background:#f4f4f4;border-radius:40px;padding:44px 44px 40px;height:232px;box-sizing:border-box}
+.ostat>div>b{display:block;font:500 84px/1 'Inter Tight';letter-spacing:-.03em;color:#011C62}
+.ostat>div>span:not(.sealc){display:block;font:400 26px/1.35 'Inter Tight';color:rgba(0,0,0,.52);margin-top:22px}
+.osrc{position:absolute;left:64px;bottom:40px;margin:0;font:400 18px/1 'Inter Tight';color:rgba(0,0,0,.36)}
+.sealc{position:absolute;right:40px;top:-70px;z-index:2}
+.seal{position:relative;display:block;width:230px;height:230px;opacity:0}
+.badge{position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 16px #e8552b,0 20px 40px -16px rgba(232,85,43,.4);
+  display:flex;flex-direction:column;justify-content:center;padding-left:66px;font:700 21px/23.5px 'Inter Tight';letter-spacing:-.01em}
+.badge b{font-weight:700;color:#111}.badge b em{font-style:normal;margin-left:-16px;margin-right:4px}.badge s{text-decoration:none;color:#8a8a8a}
+.burst{position:absolute;left:50%;top:50%;width:0;height:0}
+.burst i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);opacity:0;transform:rotate(var(--a)) translateY(0)}
+.live .seal{animation:stampDrop .8s linear .9s both}
+.live .burst i{animation:pop .9s 1.4s ease-out forwards}
+@keyframes stampDrop{0%{opacity:0;transform:translateY(-260px) scale(3.6) rotate(-24deg);animation-timing-function:cubic-bezier(.55,0,.9,.4)}12%{opacity:1}
+  58%{transform:translateY(0) scale(.86) rotate(-3deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}76%{transform:scale(1.08) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+@keyframes pop{0%{opacity:1;transform:rotate(var(--a)) translateY(-52px) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1*var(--d))) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.live .seal{animation:none;opacity:1;transform:rotate(-6deg)}.live .burst i{animation:none}}
+
+/* Outcome, combined: the slide's huge type with the case study's sticker, seal and figures — figures sit on the white, no boxes */
+.oh2{position:absolute;left:58px;top:150px;margin:0;font:400 132px/1.02 'Inter Tight';letter-spacing:-.04em;color:#111214}
+.oh2 .stk{margin:0 0 26px 6px;padding:18px 30px}
+.oh2 .stk svg{height:76px}
+.ob2{position:absolute;left:64px;top:572px;white-space:nowrap;margin:0;font:400 32px/1.4 'Inter Tight';color:rgba(0,0,0,.52)}
+.ofig{position:absolute;left:64px;right:64px;bottom:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.ofig b{display:block;font:500 96px/1 'Inter Tight';letter-spacing:-.035em;color:#011C62}
+.ofig span{display:block;margin-top:18px;font:400 24px/1.35 'Inter Tight';color:rgba(0,0,0,.52)}
+.seal.s2{position:absolute;left:1440px;top:170px}
+.seal.s3{position:absolute;left:1180px;top:430px}
+/* the site's highlight: light blue behind, text stays black */
+.blue{background:#dbe8f8;color:#111214;border-radius:12px;padding:0 .14em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.confetti{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:5}
+</style></head><body>
+<!-- four slides in one page; ?p=0 cover · 1 what it does · 2 acquired · 3 the design system -->
+<div class="slide" id="p0">
+  <img class="logo" src="img/wordmark.svg" alt="24 Hour Home Care">
+  <div style="position:absolute;left:64px;bottom:108px;width:520px;font:400 56px/1.08 'Inter Tight';letter-spacing:-.02em">A simpler way for families to manage home care.</div>
+  <div class="lab mute" style="position:absolute;left:66px;bottom:64px">Sponsored Studio · Jan – Apr 2026 · team of 4</div>
+  <div class="t" style="left:664px;top:32px;width:1224px;height:1016px">
+    <img src="img/hero.webp" alt="A hand holding the family portal" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%">
+  </div>
+</div>
+<div class="slide" id="p1">
+  <img src="img/wordmark.svg" alt="24 Hour Home Care" style="position:absolute;left:64px;top:56px;width:220px">
+  <div style="position:absolute;left:693px;top:72px;white-space:nowrap;font:400 32px/1.15 'Inter Tight';letter-spacing:-.01em">A family portal to schedule caregivers, track care hours and renew the plan.</div>
+  <div class="t" style="left:32px;top:144px;width:597px;height:904px">
+    <span class="tag">Adopted</span>
+    <div class="ph flow" style="left:158px;top:84px;width:280px" data-taps=".5,.94 .56,.94 .5,.43 .56,.94 .5,.94"><div class="scr"><img src="img/f2a.webp" alt="" class=on><img src="img/f2b.webp" alt=""><img src="img/f2c.webp" alt=""><img src="img/f2d.webp" alt=""><img src="img/f2e.webp" alt=""><img src="img/f2f.webp" alt=""><span class="tap"></span></div></div>
+    <div class="n" style="bottom:44px"><b>01</b><span>Schedule a caregiver</span></div>
+  </div>
+  <div class="t" style="left:661px;top:144px;width:598px;height:904px">
+    <span class="tag">Adopted</span>
+    <div class="ph flow" style="left:159px;top:84px;width:280px" data-taps=".80,.52 .5,.95 .07,.10"><div class="scr"><img src="img/f1a.webp" alt="" class=on><img src="img/f1b.webp" alt=""><img src="img/f1d.webp" alt=""><img src="img/f1c.webp" alt=""><span class="tap"></span></div></div>
+    <div class="n" style="bottom:44px"><b>02</b><span>Track care hours</span></div>
+  </div>
+  <div class="t" style="left:1291px;top:144px;width:597px;height:904px">
+    <span class="tag">Adopted</span>
+    <div class="ph flow" style="left:158px;top:84px;width:280px" data-taps=".5,.80 .5,.61"><div class="scr"><img src="img/f4a.webp" alt="" class=on><img src="img/f4b.webp" alt=""><img src="img/f4c.webp" alt=""><span class="tap"></span></div></div>
+    <div class="n" style="bottom:44px"><b>03</b><span>Renew the plan</span></div>
+  </div>
+</div>
+<div class="slide" id="p2">
+  <img src="img/wordmark.svg" alt="24 Hour Home Care" style="position:absolute;left:64px;top:56px;width:220px">
+  <div style="position:absolute;left:58px;top:340px;width:1600px;font:400 120px/1.04 'Inter Tight';letter-spacing:-.035em">The agency <span class="blue">acquired</span><br>the design IP.</div>
+  <span class="seal s3"><span class="burst"><i style="--a:0deg;--d:126px;--c:#e8552b"></i><i style="--a:30deg;--d:146px;--c:#011c62"></i><i style="--a:60deg;--d:166px;--c:#f79000"></i><i style="--a:90deg;--d:126px;--c:#e8552b"></i><i style="--a:120deg;--d:146px;--c:#011c62"></i><i style="--a:150deg;--d:166px;--c:#f79000"></i><i style="--a:180deg;--d:126px;--c:#e8552b"></i><i style="--a:210deg;--d:146px;--c:#011c62"></i><i style="--a:240deg;--d:166px;--c:#f79000"></i><i style="--a:270deg;--d:126px;--c:#e8552b"></i><i style="--a:300deg;--d:146px;--c:#011c62"></i><i style="--a:330deg;--d:166px;--c:#f79000"></i></span>
+    <span class="badge"><b>ArtCenter</b><b><em>+</em>24 Hour</b><b>Home Care</b><s>Sponsored</s><s>Studio</s></span></span>
+  <div style="position:absolute;left:64px;top:640px;font:400 40px/1.2 'Inter Tight';letter-spacing:-.01em;color:#55565a">Planned to <span class="blue">launch by the end of 2026</span>.</div>
+  <div class="lab mute" style="position:absolute;left:66px;bottom:64px">Sponsored Studio · Jan – Apr 2026 · team of 4</div>
+  <canvas class="confetti" width="1920" height="1080" aria-hidden="true"></canvas>
+</div>
+<div class="slide" id="p3">
+  <img src="img/wordmark.svg" alt="24 Hour Home Care" style="position:absolute;left:64px;top:56px;width:220px">
+  <div style="position:absolute;left:693px;top:72px;white-space:nowrap;font:400 32px/1.15 'Inter Tight';letter-spacing:-.01em">Built on the agency's own Salesforce components, every change documented.</div>
+  <div class="t" style="left:32px;top:144px;width:944px;height:904px">
+    <img src="img/comp_sheet.webp" alt="Our components" style="position:absolute;left:32px;top:50%;width:880px;transform:translateY(-50%);border-radius:24px">
+  </div>
+  <div class="t" style="left:1008px;top:144px;width:880px;height:436px">
+    <img src="img/ds_brand.webp" alt="Type and colour" style="position:absolute;left:50%;top:32px;height:372px;transform:translateX(-50%);border-radius:18px">
+  </div>
+  <div class="t" style="left:1008px;top:612px;width:880px;height:436px">
+    <img src="img/ds_doc.webp" alt="Stock versus modified, with the reason for each change" style="position:absolute;left:50%;top:32px;height:372px;transform:translateX(-50%);border-radius:18px">
+  </div>
+</div>
+<script>
+{
+  const p = +(new URLSearchParams(location.search).get('p') || 0), sl = document.getElementById('p' + p);
+  sl.classList.add('on');
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    sl.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  // in the deck, start the motion only when this slide is the one showing (the deck marks its holder .on); on its own, start at once
+  let host = null; try { host = frameElement && frameElement.parentElement; } catch (e) {}
+  const shown = () => !host || host.classList.contains('on');
+
+  // outcome: confetti from both sides each time the slide comes on (as on dakotashao.com), with the seal stamp
+  const cv = sl.querySelector('.confetti');
+  const fire = () => { if (!cv || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const cx = cv.getContext('2d'), W = 1920, H = 1080, COL = ['#e8552b', '#011c62', '#f79000', '#0c65c3', '#9fc2ec'], parts = [];
+    for (let i = 0; i < 120; i++) { const ribbon = i % 3 === 0, left = i % 2 === 0, sp = Math.random();
+      parts.push({ x: left ? 40 : W - 40, y: H - 40, vx: (left ? 1 : -1) * (3 + sp * 9), vy: -(15 + Math.random() * 9), w: ribbon ? 6 : 14, h: ribbon ? 30 : 10,
+        r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, ph: Math.random() * 6.28, c: COL[i % COL.length], d: 1.1 + Math.random() * .25 }); }
+    const t0 = performance.now();
+    const step = now => { const t = (now - t0) / 1000; cx.clearRect(0, 0, W, H);
+      const K = .55, DR = Math.pow(.975, K);
+      parts.forEach(p => { if (t < p.d) return; p.ph += .12 * K; p.vx *= DR; p.vy = p.vy * DR + .42 * K;
+        p.x += (p.vx + (p.vy > 0 ? Math.sin(p.ph) * 1.4 : 0)) * K; p.y += p.vy * K; p.r += p.vr * K;
+        const a = Math.max(0, 1 - Math.max(0, t - 5.2) / 1.4);
+        cx.save(); cx.globalAlpha = a; cx.translate(p.x, p.y); cx.rotate(p.r); cx.scale(1, Math.cos(p.ph * .7)); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+      if (t < 6.7) requestAnimationFrame(step); else cx.clearRect(0, 0, W, H); };
+    requestAnimationFrame(step); };
+  let wasOn = false;
+  const check = () => { const on = shown();
+    if (on && !wasOn) { sl.classList.remove('live'); void sl.offsetWidth; sl.classList.add('live'); fire(); }
+    wasOn = on; };
+  setInterval(check, 200); check();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  sl.querySelectorAll('.flow').forEach(async (f, idx) => {
+    const imgs = [...f.querySelectorAll('img')], tap = f.querySelector('.tap');
+    const taps = f.dataset.taps.split(' ').map(t => t.split(',').map(Number));
+    await wait(600 + idx * 700);
+    for (let i = 0; ; i = (i + 1) % imgs.length) {
+      await wait(1600);
+      const t = taps[i];
+      if (t) { tap.style.left = t[0] * 100 + '%'; tap.style.top = t[1] * 100 + '%'; tap.classList.add('in'); await wait(450);
+        tap.classList.add('down'); await wait(180); tap.classList.remove('down', 'in'); }
+      imgs[i].classList.remove('on'); imgs[(i + 1) % imgs.length].classList.add('on'); await wait(300);
+    }
+  });
+}
+</script>
+<script src="../bridge.js"></script>
+</body></html>
