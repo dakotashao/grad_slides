@@ -62,13 +62,13 @@ const G=16,X0=32,Y0=100,H=948,W1=600,W2=480,W3=1856-W1-W2-2*G,x1=X0,x2=X0+W1+G,x
 /* 1 · search on the botanical photo; under it the two menus, skin on skin */
 const tS=tile(x1,Y0,W1,HT,'Search','herb');piece(tS,GD,'.st[data-solo=field]',[30,16,750,540],[36,36,W1-72,HT-110]);
 const tM=tile(x1,Y0+HT+G,w1,HB,'Menu · Skin','bloom');piece(tM,GD,'.st[data-solo=skin][data-sk="1"]',[40,20,210,262],[30,28,w1-60,HB-96]);
-const tA=tile(x1+w1+G,Y0+HT+G,w1,HB,'Menu · Add','dark');piece(tA,GD,'.st[data-solo=plus][data-sk="1"]',[40,28,320,232],[26,40,w1-52,HB-120]);
+const tA=tile(x1+w1+G,Y0+HT+G,w1,HB,'Menu · Add','dark');piece(tA,GD,'.st[data-solo=plus][data-sk="3"]',[110,16,180,192],[30,56,w1-60,HB-110]);
 
-/* 2 · navigation: the whole phone, standing in the column */
+/* 2 · navigation: the top half of the phone, bleeding off the bottom */
 const tN=tile(x2,Y0,W2,H,'Navigation','foam');
-{const P=760,PH=P*1359/1200,ph=document.createElement('div');ph.className='phone';
+{const P=860,PH=P*1359/1200,ph=document.createElement('div');ph.className='phone';
  /* screen sits at .2704/.0601 of the frame, .4592 × .8806 of it */
- const sw=.4592*P,sh=.8806*PH,left=(W2-sw)/2-.2704*P,top=92-.0601*PH;Object.assign(ph.style,{width:P+'px',height:PH+'px',left:left+'px',top:top+'px'});
+ const sw=.4592*P,sh=.8806*PH,left=(W2-sw)/2-.2704*P,top=110-.0601*PH;Object.assign(ph.style,{width:P+'px',height:PH+'px',left:left+'px',top:top+'px'});
  const sc=sw/430,scr=document.createElement('div');scr.className='scr';Object.assign(scr.style,{left:.2704*P+'px',top:.0601*PH+'px',width:sw+'px',height:sh+'px',borderRadius:sw*.13+'px'});
  const f=document.createElement('iframe');f.src=SW+'soapnav/side.html';f.style.width='430px';f.style.height=sh/sc+'px';f.style.transform=`scale(${sc})`;inject(f,'');scr.appendChild(f);
  ph.appendChild(scr);const im=document.createElement('img');im.src='img/iphone14.png';im.alt='';ph.appendChild(im);tN.insertBefore(ph,tN.querySelector('.lab'))}
