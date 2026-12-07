@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Interactive Interfaces · slide 6</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{color-scheme:light}
+  html,body{margin:0;height:100%;overflow:hidden;background:#2b2b2d}
+  /* a 1920×1080 slide, scaled to fit, sitting on a dark presenter backdrop like a deck in present mode */
+  .slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;border-radius:14px;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.2)}
+  /* one spacing everywhere: 32 px slide margin = 32 px gap between blocks */
+  .t{position:absolute;background:#f3f3f4;border-radius:32px;overflow:hidden}
+  .t iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f3f3f4;color-scheme:light}
+  .num{position:absolute;left:28px;bottom:18px;font:500 13px/1 system-ui,sans-serif;color:#8a8a8e}
+  .fs{position:fixed;right:14px;bottom:12px;font:500 12px/1 system-ui,sans-serif;color:#9a9aa0;background:none;border:0;padding:8px;cursor:pointer}
+  .fs:hover{color:#fff}
+  :fullscreen .fs{display:none}
+  /* full screen on a screen that isn't 16:9 (a MacBook is 16:10): the leftover bands are the slide's own white, not black */
+  .full body,.full{background:#fff}
+  .full .slide{box-shadow:none}
+  .full .fs{display:none}
+</style></head><body>
+<div class="slide" id="slide">
+  <div class="t" style="left:32px;top:32px;width:640px;height:1016px"><iframe src="pg/autumn-full-bleed.html?soft=1&zoom=1.45"></iframe></div>
+  <div class="t" style="left:704px;top:32px;width:765px;height:576px"><iframe src="pg/liquid-dial.html?soft=1"></iframe></div>
+  <div class="t" style="left:1501px;top:32px;width:387px;height:272px"><iframe src="pg/dominoes-list--rows.html?soft=1&zoom=0.9"></iframe></div>
+  <div class="t" style="left:1501px;top:336px;width:387px;height:272px"><iframe src="pg/fling-loader.html?soft=1&zoom=0.7"></iframe></div>
+  <div class="t" style="left:704px;top:640px;width:373px;height:408px"><iframe src="pg/weight-sliders--lever-visible.html?soft=1&zoom=1.15"></iframe></div>
+  <div class="t" style="left:1109px;top:640px;width:374px;height:408px"><iframe src="pg/weight-sliders--balance-usage.html?soft=1&zoom=1.15"></iframe></div>
+  <div class="t" style="left:1515px;top:640px;width:373px;height:408px"><iframe src="pg/weight-sliders--offline-downloads.html?soft=1&zoom=1.15"></iframe></div>
+</div>
+<script>
+{
+  const slide = document.getElementById('slide');
+  const fit = () => { // full screen by our button, or the page filling the whole screen (browser or viewer full screen)
+    const full = true, m = 0; // in the deck: always edge to edge, the leftover bands are the slide's own white
+    document.documentElement.classList.toggle('full', full);
+    const s = Math.min((innerWidth - m * 2) / 1920, (innerHeight - m * 2) / 1080);
+    slide.style.borderRadius = full ? '0' : '14px';
+    slide.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`; };
+  addEventListener('resize', fit); document.addEventListener('fullscreenchange', fit); fit();
+
+  // a few blocks get a longer, slide-specific walk-through, loaded into their page before the demo starts
+  const extra = { 'autumn-full-bleed': 'autumn-demo.js', 'liquid-dial': 'liquid-demo.js' };
+  const inject = async f => {
+    const key = Object.keys(extra).find(k => f.src.includes('/' + k + '.html'));
+    if (!key) return;
+    try { const js = await (await fetch(extra[key])).text(), d = f.contentDocument, sc = d.createElement('script');
+      sc.textContent = js; d.body.appendChild(sc); } catch (e) {}
+  };
+  // start each block once it has settled, staggered so they don't all move at once
+  document.querySelectorAll('iframe').forEach((f, i) => f.addEventListener('load', () => setTimeout(async () => {
+    try{const b=f.contentDocument.createElement('script');b.src=new URL('../bridge.js',location.href).href;f.contentDocument.body.appendChild(b)}catch(e){}
+    await inject(f); f.contentWindow.postMessage({ type: 'demo', on: true }, '*');
+  }, 1500 + i * 400)));
+  // every block replays its own demo: when one finishes, start it again after a short rest
+  addEventListener('message', e => {
+    if (e.data?.type !== 'demo-state' || e.data.on) return;
+    setTimeout(() => e.source.postMessage({ type: 'demo', on: true }, '*'), 1600);
+  });
+}
+</script>
+<script src="../bridge.js"></script>
+</body></html>
