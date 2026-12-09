@@ -54,13 +54,15 @@ body.idle #hint,body.hidebar #hint{opacity:0}
 const S=window.SLIDES||[],N=S.length,stage=document.getElementById('stage'),els=[];
 let cur=0;
 S.forEach((s,i)=>{const d=document.createElement('div');d.className='slide right';d.dataset.i=i;stage.appendChild(d);els.push(d)});
-const load=i=>{const d=els[i];if(!d||d.firstChild)return;const f=document.createElement('iframe');f.src=S[i].src;f.title=S[i].title||('Slide '+(i+1));f.setAttribute('allow','fullscreen');d.appendChild(f)};
+const load=i=>{const d=els[i];if(!d||d.firstChild)return;const f=document.createElement('iframe');f.src=S[i].src;f.title=S[i].title||('Slide '+(i+1));f.setAttribute('allow','fullscreen');f.addEventListener('load',()=>{if(cur===i)tell(i,'enter')});d.appendChild(f)};
+/* a slide that animates on arrival (the section dividers) listens for these */
+const tell=(i,m)=>{const f=els[i]&&els[i].firstChild;try{f&&f.contentWindow&&f.contentWindow.postMessage({deck:m},'*')}catch(e){}};
 /* each slide fills the whole window and fits its own 1920 × 1080 layout inside, on its own background — so no bars on screens that are not 16:9 */
 function fit(){}
 addEventListener('resize',fit);fit();
-function show(i,fromHash){i=Math.max(0,Math.min(N-1,i));const dir=i>=cur?1:-1;cur=i;
+function show(i,fromHash){i=Math.max(0,Math.min(N-1,i));const dir=i>=cur?1:-1;if(i!==cur)tell(cur,'leave');cur=i;
   els.forEach((d,j)=>{d.classList.toggle('on',j===i);d.classList.toggle('left',j<i);d.classList.toggle('right',j>i)});
-  load(i);load(i+1);load(i-1);
+  load(i);load(i+1);load(i-1);tell(i,'enter');
   document.getElementById('count').textContent=`${i+1} / ${N}`;
   document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===N-1;
   document.getElementById('prev').style.opacity=i===0?.35:1;document.getElementById('next').style.opacity=i===N-1?.35:1;

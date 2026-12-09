@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Section</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Inter Tight';src:url(../../fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+/* VOICE quiet · IDEA a crit-video section row: the talk's parts in one line, the dark moves to where we are now
+   TYPE Inter Tight 40 · COLOUR white, ink #111214, grey 20% · LAYOUT 1920×1080, row at x 360, y 300 (where the intro title sits) */
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:'Inter Tight',Helvetica,Arial,sans-serif;color:#111214;-webkit-font-smoothing:antialiased}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden}
+.row{position:absolute;left:360px;top:300px;display:flex;gap:64px;margin:0;padding:0;list-style:none;font:400 40px/1 'Inter Tight';letter-spacing:-.01em}
+.row li{color:rgba(17,18,20,.2);transition:color .55s ease}
+.row li.on{color:#111214}
+@media (prefers-reduced-motion:reduce){.row li{transition:none}}
+</style></head><body>
+<div class="slide" id="slide">
+  <ul class="row" id="row"><li>Intro</li><li>Interface</li><li>Product</li></ul>
+</div>
+<script>
+{
+const s=document.getElementById('slide');
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`};
+addEventListener('resize',fit);fit();
+// ?s=1 → Interface, ?s=2 → Product. Arrive with the part before still dark, then hand the dark over.
+const at=Math.max(1,parseInt(new URLSearchParams(location.search).get('s')||'1',10));
+const li=[...document.querySelectorAll('#row li')];
+const mark=n=>li.forEach((l,k)=>l.classList.toggle('on',k===n));
+let t;
+const enter=()=>{clearTimeout(t);mark(at-1);t=setTimeout(()=>mark(at),350)};
+const leave=()=>{clearTimeout(t);mark(at-1)};
+mark(at-1);
+addEventListener('message',e=>{const m=e.data||{};if(m.deck==='enter')enter();else if(m.deck==='leave')leave()});
+if(window.top===window)enter();
+}
+</script>
+<script src="../bridge.js"></script>
+</body></html>

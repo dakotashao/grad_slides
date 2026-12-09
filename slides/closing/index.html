@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thank you</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Inter Tight';src:url(../../fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+/* VOICE quiet · IDEA the intro's layout again, to close · TYPE Inter Tight 60 / 34 · COLOUR white, ink #111214 · LAYOUT 1920×1080, text at x 360 */
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:'Inter Tight',Helvetica,Arial,sans-serif;color:#111214;-webkit-font-smoothing:antialiased}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden}
+h1{position:absolute;left:360px;top:300px;margin:0;font:400 60px/1.15 'Inter Tight';letter-spacing:-.02em}
+p{position:absolute;left:360px;top:396px;margin:0;font:400 34px/1.4 'Inter Tight'}
+</style></head><body>
+<div class="slide" id="slide">
+  <h1>Thank you</h1>
+  <p>dakotashao.com</p>
+</div>
+<script>
+{const s=document.getElementById('slide');
+ const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`};
+ addEventListener('resize',fit);fit();}
+</script>
+<script src="../bridge.js"></script>
+</body></html>

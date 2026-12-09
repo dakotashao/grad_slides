@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Baidu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Inter Tight';src:url(../../fonts/inter-tight-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:'Inter Tight';src:url(../../fonts/inter-tight-latin-500-normal.woff2);font-weight:500}
+/* VOICE quiet, enterprise · IDEA crit-video layout: Baidu top left, one line top right, the monitor rising from the bottom edge
+   PICTURE Lingyi's AI literature reading on a desktop monitor (bezel drawn like her Figma mockup) · COLOUR white, ink #111214, grey 45%
+   TYPE Inter Tight 52 / 34 / 18 · LAYOUT 1920×1080, 128 margins */
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:'Inter Tight',Helvetica,Arial,sans-serif;color:#111214;-webkit-font-smoothing:antialiased}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden}
+.lock{position:absolute;left:128px;top:124px;display:flex;align-items:center;gap:20px}
+.lock .paw{width:56px;height:62px;overflow:visible;display:block}
+.lock b{font:500 52px/1 'Inter Tight';letter-spacing:-.02em}
+.when{position:absolute;left:131px;top:214px;font:400 18px/1.4 'Inter Tight';color:#8a8a8e}
+.say{position:absolute;right:128px;top:128px;width:980px;margin:0;font:400 34px/1.32 'Inter Tight';letter-spacing:-.01em}
+.say .g{color:rgba(17,18,20,.45)}
+.mon{position:absolute;left:50%;top:330px;width:1500px;transform:translateX(-50%);padding:16px;border-radius:13px;box-sizing:border-box;
+  background:linear-gradient(180deg,#26282c,#1a1b1e);box-shadow:0 0 0 1px #3a3c42,0 34px 84px rgba(20,26,36,.17),0 5px 13px rgba(20,26,36,.07)}
+.mon img{width:100%;display:block;border-radius:3px}
+</style></head><body>
+<div class="slide" id="slide">
+  <div class="lock"><svg class="paw" viewBox="0 0 68 75" aria-hidden="true"><path fill="#2932E1" d="M23.433 37.1025C26.96 31.1924 37.5132 26.447 44.9509 38.091C50.4281 45.985 59.8091 53.288 59.8091 53.288C59.8091 53.288 66.8423 58.8214 62.3437 69.477C58.0457 79.6935 42.7794 75.0311 41.5139 74.6267L41.4309 74.5956C41.4309 74.5956 35.3693 72.6325 28.3258 74.2085C21.2995 75.7915 15.2414 75.197 15.2414 75.197L15.0858 75.1936C13.9448 75.159 6.82859 74.5472 4.67437 64.9355C2.33343 54.47 12.8797 48.7362 13.6647 47.765C14.4496 46.7696 19.9164 43.03 23.433 37.1025ZM26.8562 43.1094V50.1325H21.1716C21.1716 50.1325 15.4835 50.6094 13.4952 57.0933C12.8002 61.4205 14.1073 63.9712 14.3355 64.5173C14.5637 65.0599 16.4033 68.2258 21.016 69.1555H31.6937V43.1855L26.8562 43.1094ZM39.3043 50.682L34.3078 50.765V64.4378C34.3078 64.4378 34.5291 67.8422 39.3009 69.0829H51.5865V50.765H46.2857V64.5173H41.2234C41.2234 64.5173 39.6052 64.2823 39.3009 62.9723L39.3043 50.682ZM26.7698 54.3145V64.8905H22.4683C22.4683 64.8905 19.4738 64.735 18.5609 61.265C18.0907 59.727 18.6301 57.9505 18.8687 57.2558C19.0865 56.5541 20.0927 54.9366 22.164 54.318L26.7698 54.3145ZM59.8091 23.0841C67.0463 23.0841 68.9896 30.2039 68.9896 32.5611C68.9896 34.9389 69.9751 44.9931 60.9813 45.1935C51.9772 45.3906 51.6003 39.076 51.6003 34.5484C51.6003 29.7995 52.5616 23.0841 59.8091 23.0841ZM7.41641 17.5576C12.6999 17.091 16.5934 22.9147 16.9945 26.2431C17.2366 28.4032 18.3604 38.2915 10.1446 40.068C1.9427 41.8479 -1.10709 32.2949 -0.204603 27.8191C-0.204603 27.8191 0.763586 18.1521 7.41641 17.5576ZM38.1045 12.432C38.5886 7.90438 43.9655 0.971198 48.2704 1.96659C52.5616 2.95161 56.4827 8.68548 55.6874 13.6141C54.9094 18.5495 51.0194 25.0645 44.9509 24.2661C38.8859 23.485 37.5167 17.9654 38.1045 12.432ZM25.4005 0C29.9337 0 33.599 5.25 33.599 11.7442C33.599 18.2385 29.9337 23.4954 25.4005 23.4954C20.8638 23.4954 17.1882 18.2385 17.1882 11.7442C17.1882 5.24654 20.8638 0 25.4005 0Z"/></svg><b>Baidu</b></div>
+  <div class="when">Summer 2025</div>
+  <p class="say"><span class="g">Interned in Baidu's healthcare products department.</span> Worked on a clinical research platform for hospital researchers, and on visual directions for a mobile conversational AI.</p>
+  <div class="mon"><img src="img/literature_screen.webp" alt="Lingyi research platform, AI literature reading"></div>
+</div>
+<script>
+{const s=document.getElementById('slide');
+ const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`};
+ addEventListener('resize',fit);fit();}
+</script>
+<script src="../bridge.js"></script>
+</body></html>
