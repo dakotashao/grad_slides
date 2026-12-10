@@ -11,7 +11,6 @@ window.SLIDES=[
   {src:'slides/hourberry/index.html?embed&p=1',title:'Hourberry · Brand'},
   {src:'slides/hourberry/index.html?embed&p=2',title:'Hourberry · Features'},
   {src:'slides/hourberry/index.html?embed&p=3',title:'Hourberry · App Store'},
-  {src:'slides/homecare/index.html?p=0',title:'24 Hour Home Care · Cover'},
   {src:'slides/homecare/index.html?p=1',title:'24 Hour Home Care · What it does'},
   {src:'slides/homecare/index.html?p=3',title:'24 Hour Home Care · Design system'},
   {src:'slides/baidu/index.html',title:'Baidu'},
