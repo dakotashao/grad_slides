@@ -53,9 +53,18 @@
     await inject(f); f.contentWindow.postMessage({ type: 'demo', on: true }, '*');
   }, 1500 + i * 400)));
   // every block replays its own demo: when one finishes, start it again after a short rest
+  // …but not while someone is using that block: it waits until the pointer has been away for 6 s
+  const last = new Map(), QUIET = 6000;
+  const replay = src => setTimeout(() => {
+    const idle = performance.now() - (last.get(src) || -1e9);
+    if (idle < QUIET) return replay.later(src, QUIET - idle);
+    src.postMessage({ type: 'demo', on: true }, '*');
+  }, 1600);
+  replay.later = (src, ms) => setTimeout(() => replay(src), Math.max(0, ms - 1600));
   addEventListener('message', e => {
+    if (e.data?.type === 'demo-user') { last.set(e.source, performance.now()); return; }
     if (e.data?.type !== 'demo-state' || e.data.on) return;
-    setTimeout(() => e.source.postMessage({ type: 'demo', on: true }, '*'), 1600);
+    replay(e.source);
   });
 }
 </script>

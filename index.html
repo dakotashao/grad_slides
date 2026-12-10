@@ -70,6 +70,7 @@ addEventListener('resize',fit);fit();
 function show(i,fromHash){i=Math.max(0,Math.min(N-1,i));const dir=i>=cur?1:-1;if(i!==cur)tell(cur,'leave');cur=i;
   els.forEach((d,j)=>{d.classList.toggle('on',j===i);d.classList.toggle('left',j<i);d.classList.toggle('right',j>i)});
   load(i);load(i+1);load(i-1);tell(i,'enter');
+  window.__deckCurrent=els[i]&&els[i].firstChild;
   document.getElementById('count').textContent=`${i+1} / ${N}`;
   document.getElementById('note').textContent=(S[i]&&S[i].note)||'';
   document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===N-1;
