@@ -81,8 +81,8 @@
   prev.onclick=e=>{e.stopPropagation();go(-1)};next.onclick=e=>{e.stopPropagation();go(1)};go(P0);
   if(!q.has('embed')){addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
   S.forEach(el=>el.addEventListener('click',e=>go(e.clientX<innerWidth/3?-1:1)));}
-  // auto-plays until the presenter clicks a feature (then it stays where she put it); pointing at the slide pauses it
-  let auto=setInterval(()=>{if(nav.matches(':hover')||slide.querySelector('.panel').matches(':hover')||slide.querySelector('.ph').matches(':hover'))return;cur=(cur+1)%F.length;show()},3200);
+  // auto-plays until the presenter clicks a feature (then it stays where she put it)
+  let auto=setInterval(()=>{cur=(cur+1)%F.length;show()},3200);
   [...nav.children].forEach((r,i)=>r.addEventListener('click',e=>{e.stopPropagation();clearInterval(auto);auto=null;cur=i;show()}));
   show();
 }

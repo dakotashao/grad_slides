@@ -173,10 +173,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:'Inte
   sl.querySelectorAll('.flow').forEach(async (f, idx) => {
     const imgs = [...f.querySelectorAll('img')], tap = f.querySelector('.tap');
     const taps = f.dataset.taps.split(' ').map(t => t.split(',').map(Number));
+    f.addEventListener('pointerdown', e => { if (e.isTrusted) f.__held = true; });
+    f.addEventListener('pointerleave', e => { if (e.isTrusted && f.__held) setTimeout(() => { if (!f.matches(':hover')) f.__held = false; }, 3000); });
     await wait(600 + idx * 700);
     for (let i = 0; ; i = (i + 1) % imgs.length) {
       await wait(1600);
-      while (f.matches(':hover')) await wait(200);   // pointing at a phone holds its screen
+      while (f.__held) await wait(200);   // a click on a phone holds its screen until the pointer leaves
       const t = taps[i];
       if (t) { tap.style.left = t[0] * 100 + '%'; tap.style.top = t[1] * 100 + '%'; tap.classList.add('in'); await wait(450);
         tap.classList.add('down'); await wait(180); tap.classList.remove('down', 'in'); }

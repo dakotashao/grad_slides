@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>['pointermove','pointerdown','keydown','wheel'].forEach(t=>addEventListener(t,e=>{if(e.isTrusted)window.__hand=performance.now()},true))</script><script src="../../bridge.js"></script>
+<head><script>{let on=0;['pointerdown','keydown'].forEach(t=>addEventListener(t,e=>{if(e.isTrusted){on=1;window.__hand=performance.now()}},true));addEventListener('pointermove',e=>{if(e.isTrusted&&on)window.__hand=performance.now()},true);addEventListener('pointerout',e=>{if(e.isTrusted&&!e.relatedTarget)on=0},true)}</script><script src="../../bridge.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Codes · the full flow</title>
@@ -1205,7 +1205,7 @@ COMP.InputPhone={w:800,h:600,
   if(s.fly){s.fly.k+=dt*1.4;if(s.fly.k>=1){s.M.push({me:1,t:s.fly.t,att:s.fly.att});s.fly=null}}
   if(s.reply&&s.t>s.reply){s.typing=1;if(s.t>s.reply+2.4){s.M.push({me:0,t:s.who?'Got it, we’ll have a towel ready.':'Got it. I’ll save you a spot by the fire.'});s.typing=0;s.reply=0;bowl(392,.15)}}
   // nobody typing: a gentle demo so the page is never still
-  if(!s.foc&&!s.txt&&!s.fly&&!s.reply&&performance.now()-(window.__hand||-1e9)>6000){s.demo+=dt;if(s.demo>6){s.demo=0;s.txt='Can I bring a friend tonight?'}}else s.demo=0},
+  if(!s.foc&&!s.txt&&!s.fly&&!s.reply&&performance.now()-(window.__hand||-1e9)>3000){s.demo+=dt;if(s.demo>6){s.demo=0;s.txt='Can I bring a friend tonight?'}}else s.demo=0},
  draw(s){const W=this.WHO[s.who],br=breath(s.t,6);let g='';
   g+=dot(146,74,16+1.2*br,W[3])+T(146,78.5,W[0][0],12,{c:FT.accInk,w:500})+T(172,72,W[0],14,{a:'start',w:500})+T(172,88,s.typing?'typing…':W[1],11.5,{a:'start',c:s.typing?FT.acc:C.dim});
   // chat, pushed up as the field grows

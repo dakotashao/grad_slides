@@ -193,10 +193,13 @@
   // a real hand takes over from the demo
   // a real hand takes over from the demo: moving, pressing, scrolling or typing in the block stops it at once,
   // and tells the gallery someone is here, so it waits before replaying
-  let told = 0;
-  const hand = e => { if (!e.isTrusted) return; if (KIT.playing) KIT.stop();
-    const t = performance.now(); if (t - told > 300) { told = t; try { parent.postMessage({ type: "demo-user" }, "*"); } catch (err) {} } };
-  ["pointerdown", "pointermove", "wheel", "keydown"].forEach(ev => addEventListener(ev, hand, true));
+  // hovering alone changes nothing; a click stops the demo, and while the hand stays in the block it keeps holding
+  let told = 0, engaged = false;
+  const tell = () => { const t = performance.now(); if (t - told > 300) { told = t; try { parent.postMessage({ type: "demo-user" }, "*"); } catch (err) {} } };
+  addEventListener("pointerdown", e => { if (!e.isTrusted) return; engaged = true; if (KIT.playing) KIT.stop(); tell(); }, true);
+  addEventListener("keydown", e => { if (!e.isTrusted) return; engaged = true; if (KIT.playing) KIT.stop(); tell(); }, true);
+  ["pointermove", "wheel"].forEach(ev => addEventListener(ev, e => { if (e.isTrusted && engaged) tell(); }, true));
+  addEventListener("pointerout", e => { if (e.isTrusted && !e.relatedTarget) engaged = false; }, true);
   // a real click on anything that isn't a control asks the gallery to open the detail view.
   // (Checking for "empty" space alone missed blocks whose layout wrapper covers the whole stage.)
   // Not a click: a drag, a long press, or a text selection.
