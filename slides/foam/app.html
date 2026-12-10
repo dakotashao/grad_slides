@@ -725,7 +725,7 @@ function run(){
 /* Gather — exactly the foam page's version; it sprays by itself every few seconds */
 {let P=[],tm=0,nG=0;const spray=(x,y)=>{P=[];for(let i=0;i<14;i++){const a=Math.random()*6.28,d=Math.random()*46;P.push({x:x+Math.cos(a)*d,y:y+Math.sin(a)*d,r:0,tr:9+Math.random()*5})}tm=.5};let idle=3;
  mount('p3',{cur:'pointer',down(st){idle=0;P=[];for(let i=0;i<14;i++){const a=Math.random()*6.28,d=Math.random()*46;P.push({x:st.mx+Math.cos(a)*d,y:st.my+Math.sin(a)*d,r:0,tr:7+Math.random()*7})}tm=.5},
-  step(st,dt){idle+=dt;if(idle>3.2){idle=0;const S=[[200,130],[130,100],[270,160],[140,170],[265,95]];spray(...S[(nG++)%S.length])}P.forEach(p=>p.r+=(p.tr-p.r)*.25);tm-=dt;
+  step(st,dt){idle=st.in?0:idle+dt;if(idle>3.2){idle=0;const S=[[200,130],[130,100],[270,160],[140,170],[265,95]];spray(...S[(nG++)%S.length])}P.forEach(p=>p.r+=(p.tr-p.r)*.25);tm-=dt;
    if(P.length>1){const cx=P.reduce((a,p)=>a+p.x,0)/P.length,cy=P.reduce((a,p)=>a+p.y,0)/P.length;P.forEach(p=>{p.x+=(cx-p.x)*.02;p.y+=(cy-p.y)*.02});
     if(tm<0){outer:for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+2){const A=a.tr*a.tr+b.tr*b.tr,w=a.tr*a.tr/A;P.splice(j,1);a.x=a.x*w+b.x*(1-w);a.y=a.y*w+b.y*(1-w);a.tr=Math.sqrt(A);tm=.09;break outer}}}}},
   draw(st){if(!P.length)return '';const C=P.map(p=>({x:p.x,y:p.y,r:Math.max(.5,p.r)}));let o='';C.forEach((c,i)=>o+=`<path d="${pa(cell2(C,i,2))}" fill="${col(Math.max(0,Math.min(1,(P[i].tr-16)/18)))}"/>`);return o}});}

@@ -176,6 +176,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:'Inte
     await wait(600 + idx * 700);
     for (let i = 0; ; i = (i + 1) % imgs.length) {
       await wait(1600);
+      while (f.matches(':hover')) await wait(200);   // pointing at a phone holds its screen
       const t = taps[i];
       if (t) { tap.style.left = t[0] * 100 + '%'; tap.style.top = t[1] * 100 + '%'; tap.classList.add('in'); await wait(450);
         tap.classList.add('down'); await wait(180); tap.classList.remove('down', 'in'); }

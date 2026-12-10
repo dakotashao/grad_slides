@@ -132,20 +132,25 @@
   ints.querySelectorAll('.row').forEach((r,i)=>{
     const tr=r.firstElementChild,x0=parseFloat(getComputedStyle(r).getPropertyValue('--x0'));
     const W=(tr.scrollWidth+17.45)/4,left=i%2===0,dur=W/16*1000;
-    tr.animate([{transform:`translateX(${left?x0:x0-W}px)`},{transform:`translateX(${left?x0-W:x0}px)`}],{duration:dur,iterations:Infinity,easing:'linear'});
+    const an=tr.animate([{transform:`translateX(${left?x0:x0-W}px)`},{transform:`translateX(${left?x0-W:x0}px)`}],{duration:dur,iterations:Infinity,easing:'linear'});
+    (ints.__an=ints.__an||[]).push(an);
   });
   let picked=[...ints.querySelectorAll('.chip.on')];
   const tap=c=>{restart(c,'tap');c.classList.add('on');picked.push(c);
     if(picked.length>2){const o=picked.shift();o.classList.remove('on')}};
   ints.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
     if(c.classList.contains('on')){c.classList.remove('on');picked=picked.filter(x=>x!==c)}else tap(c)});
-  setInterval(()=>{const box=ints.getBoundingClientRect(),m=box.width*.18;
+  // a hand on the chips holds everything still, so a chip can be pointed at and tapped
+  ints.addEventListener('pointerenter',()=>ints.__an.forEach(a=>a.pause()));
+  ints.addEventListener('pointerleave',()=>ints.__an.forEach(a=>a.play()));
+  setInterval(()=>{if(ints.matches(':hover'))return;const box=ints.getBoundingClientRect(),m=box.width*.18;
     const vis=[...ints.querySelectorAll('.chip:not(.on)')].filter(c=>{const b=c.getBoundingClientRect();return b.left>box.left+m&&b.right<box.right-m});
     if(vis.length)tap(vis[Math.floor(Math.random()*vis.length)])},2600);
 
   // ④ colour: berry dots take turns popping up
   const dots=[...document.querySelectorAll('#col .dots i')];let di=0;
-  setInterval(()=>{dots.forEach(d=>d.classList.remove('up'));dots[di%5].classList.add('up');di++},1400);
+  const colT=document.getElementById('col');
+  setInterval(()=>{if(colT.matches(':hover'))return;dots.forEach(d=>d.classList.remove('up'));dots[di%5].classList.add('up');di++},1400);
 
   // ⑥ tagline: words surface one by one; replay every 14 s
   const tag=document.getElementById('tag');
