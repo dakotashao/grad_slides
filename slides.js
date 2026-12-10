@@ -6,6 +6,7 @@ window.SLIDES=[
   {src:'slides/foam/index.html',title:'Foam · Material'},
   {src:'slides/components3/index.html',title:'Foam · Components'},
   {src:'slides/divider/index.html?s=2',title:'Section · Product'},
+  {src:'slides/statement/index.html',title:'Statement'},
   {src:'slides/hourberry/index.html?embed&p=0',title:'Hourberry · Cover'},
   {src:'slides/hourberry/index.html?embed&p=1',title:'Hourberry · Brand'},
   {src:'slides/hourberry/index.html?embed&p=2',title:'Hourberry · Features'},
@@ -14,5 +15,6 @@ window.SLIDES=[
   {src:'slides/homecare/index.html?p=1',title:'24 Hour Home Care · What it does'},
   {src:'slides/homecare/index.html?p=3',title:'24 Hour Home Care · Design system'},
   {src:'slides/baidu/index.html',title:'Baidu'},
+  {src:'slides/statement/index.html?t=2',title:'Closing line'},
   {src:'slides/closing/index.html',title:'Thank you'}
 ];

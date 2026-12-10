@@ -48,8 +48,12 @@
       sc.textContent = js; d.body.appendChild(sc); } catch (e) {}
   };
   // start each block once it has settled, staggered so they don't all move at once
+  // the bridge goes in as soon as a block loads, so swipes and keys reach the deck right away
+  const bridge = f => { try{ const d=f.contentDocument; if(!d||!d.body||f.contentWindow.__deckBridge) return;
+    const b=d.createElement('script'); b.src=new URL('../bridge.js',location.href).href; d.body.appendChild(b) }catch(e){} };
+  document.querySelectorAll('iframe').forEach(f => { f.addEventListener('load', () => bridge(f));
+    if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.body && f.contentDocument.body.childElementCount) bridge(f); });
   document.querySelectorAll('iframe').forEach((f, i) => f.addEventListener('load', () => setTimeout(async () => {
-    try{const b=f.contentDocument.createElement('script');b.src=new URL('../bridge.js',location.href).href;f.contentDocument.body.appendChild(b)}catch(e){}
     await inject(f); f.contentWindow.postMessage({ type: 'demo', on: true }, '*');
   }, 1500 + i * 400)));
   // every block replays its own demo: when one finishes, start it again after a short rest
