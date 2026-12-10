@@ -1,7 +1,7 @@
 /* Lets a slide (and any frame inside it) pass presenting keys, swipes and sideways scrolls up to the deck. */
 (function(){
   const top=window.top;if(top===window||window.__deckBridge)return;window.__deckBridge=1;
-  const KEYS=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageDown','PageUp',' ','Home','End','f','F','g','G','o','O','m','M','n','N','Escape'];
+  const KEYS=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageDown','PageUp',' ','Home','End','f','F','g','G','o','O','m','M','Escape'];
   addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,[contenteditable]'))return;
     if(KEYS.includes(e.key)){e.preventDefault();top.postMessage({deck:'key',key:e.key},'*')}},true);
   let x0=null,y0=0;
